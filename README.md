@@ -192,7 +192,7 @@ paper/      report (PDF and LaTeX source)
 - **Simulated channels.** Codecs ran in software; no real call was recorded.
 - **MMS has a single voice** and 100 test clips. When it is unseen in training and also GSM-coded, M5 misses 98 and M6 all 100 clips ([docs/RESULTS.md](docs/RESULTS.md)).
 - **Augmentation doubles the training clips**, so its effect is not isolated.
-- **No listening check of the distorted clips** was made. They passed technical checks only.
+- **Only 16 distorted clips were listened to**, by one person and without ratings. No problems were noticed.
 - **Decisions vary between seeds**, most of all for the CNN.
 
 ## Ethical considerations
