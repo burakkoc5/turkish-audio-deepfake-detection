@@ -1,0 +1,37 @@
+# Classifiers on classical, WavLM and fused features. Clean training audio, no augmentation.
+version: "1.0.0"
+positive_class: synthetic      # Label 1; a higher score means more synthetic.
+layer_selection:               # Fixed before any probe was trained.
+  candidates: [3, 6, 9, 12]
+  reference: 12
+  criterion: mean common-validation BCE of the two WavLM-only probes (A and B)
+  tie_order: [12, 9, 6, 3]
+inputs:                        # Column order; every column is standardised with training statistics, no block weighting.
+  classical: [classical]       # 282 values (F7)
+  wavlm: [wavlm]               # 1536 values of the selected layer
+  hybrid: [wavlm, classical]   # 1818 values
+models:
+  M1: [LR, classical]
+  M2: [LR, wavlm]
+  M3: [LR, hybrid]
+  M4: [MLP, classical]
+  M5: [MLP, wavlm]
+  M6: [MLP, hybrid]            # Proposed classifier, chosen in advance.
+logistic_regression:
+  alpha: 1.0                   # scikit-learn 1.10 name; equal to C = 1 / alpha = 1.
+  solver: lbfgs
+  max_iter: 10000
+  tol: 0.0001
+mlp:
+  hidden: [128, 32]
+  dropout: [0.3, 0.2]
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 40
+  patience: 6                  # Epochs without a lower common-validation BCE loss.
+  gradient_clip_norm: 5.0
+primary_seed: 42
+extra_seeds: [43, 44]          # Repeats only.
+threads: 4

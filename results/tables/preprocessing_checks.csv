@@ -1,0 +1,18 @@
+check,violations,result
+clips missing from the processed manifest,0,pass
+duplicate records,0,pass
+split differs from the sealed manifest,0,pass
+failed clips,0,pass
+output is not 16 kHz mono finite audio with the recorded hash,0,pass
+clip and real partner have different codec profiles,0,pass
+codec profile counts differ from Phase 2A,0,pass
+identical output audio for different clips,0,pass
+records from another configuration,0,pass
+output peak above -1 dBFS,0,pass
+target level missed without peak limit,0,pass
+"codec profile counts differ between classes, A train",0,pass
+"codec profile counts differ between classes, A validation",0,pass
+"codec profile counts differ between classes, A test",0,pass
+"codec profile counts differ between classes, B train",0,pass
+"codec profile counts differ between classes, B validation",0,pass
+"codec profile counts differ between classes, B test",0,pass

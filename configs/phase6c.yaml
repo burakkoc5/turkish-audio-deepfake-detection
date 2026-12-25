@@ -1,0 +1,49 @@
+# Controlled experiments E05, E07, E08 and E09. Fixed before any of their models was trained or scored.
+# Training and validation clips only. Final test clips and XTTS clips are never read.
+version: "1.0.0"
+room_filter:                     # Applied to every simulated response, never to clips or measured rooms.
+  material_version: "1.2.0"
+  type: butterworth_highpass
+  order: 4
+  cutoff_hz: 60.0                # -3 dB. Below the lowest usual speech fundamental (about 75 Hz).
+  application: causal            # Forward only: a backward pass would add energy before the direct sound.
+  alignment: time zero is the strongest peak of the unfiltered response, as in material 1.1.0
+  history: >
+    The first pilot filtered before the alignment and failed the peak-shift rule (27 samples): in 30 of
+    1115 responses two almost equal peaks changed rank. The filter itself was not changed.
+    The second pilot failed two rules because the measurement filtered a signal cut at its peak. An
+    independent spectral measure gave 0.0 dB; zeros are now put in front. No limit was changed.
+  pilot_pairs: 100               # Random reverberant pairs, plus every pair with a rumble clip.
+  accept:                        # All must hold, otherwise the filter is not used.
+    max_speech_band_change_db: 0.5       # 300-3000 Hz, 95th percentile over responses
+    max_c50_change_db: 1.0               # speech band, 95th percentile
+    max_decay_time_change: 0.05          # speech band, 95th percentile, relative
+    max_time_shift_samples: 1            # speech-band cross-correlation of the aligned responses, every response
+    rumble_gap: smaller than before between Alania and real clips
+    envelope_correlation: median not lower than before by more than 0.01
+arms:                            # Audio conditions. Every arm holds the same clips, except unmatched_raw.
+  lowpass: {cutoff_hz: 6500, transition_hz: 500, attenuation_db: 100}   # E07: linear-phase Kaiser FIR, delay removed, then the level rule.
+  distorted: one distorted copy per clip, material 1.2.0                # E05
+  margin0: preprocessing 1.0.0 with an edge margin of 0 s               # E09
+  matched_raw: sealed clips, only mono and 16 kHz                       # E08, condition M
+  unmatched_raw: {seed: 42, rule: random draw from the e08_zone without matching or speaker cap}   # E08, condition U
+experiments:                     # train: arms used for training; select: common-validation arms for checkpoint and threshold
+  E07: {train: [lowpass], select: [lowpass]}
+  E05: {train: [clean, distorted], select: [clean, distorted]}
+  E09: {train: [margin0], select: [margin0]}
+  E08M: {train: [matched_raw], select: [matched_raw]}
+  E08U: {train: [unmatched_raw], select: [unmatched_raw]}
+selection:
+  clips: common validation only (400 real, 400 Alania per arm); MMS never
+  weighting: every score counts once, so E05 weighs clean and distorted equally and each distortion kind 1/8
+  checkpoint: lowest mean BCE over these clips, as before
+  threshold: equal-error threshold on the pooled scores with the unchanged rule; 0 is reported next to it
+models:
+  svm: {E07: [SVM-1, SVM-2, SVM-3, SVM-4, SVM-5, SVM-6, SVM-7, SVM-8], default: [SVM-7]}
+  mlp: {E07: [M4, M5, M6], default: [M5, M6]}
+  cnn: [CNN]
+  settings: unchanged files svm.yaml, cnn.yaml, hybrid.yaml; WavLM layer 3, frozen, one clip at a time
+seeds:
+  primary: 42
+  repeats: [43, 44]              # MLP: always. CNN: E07 and E05 only, because one run takes 20-60 minutes.
+bootstrap: {draws: 2000, seed: 42}

@@ -1,0 +1,61 @@
+# Environments and Python files
+.venv/
+.venv-xtts/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Local data, features, models and working output. Never publish these.
+/data/
+/artifacts/
+/reports/
+/build/
+
+# Audio
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.opus
+*.ogg
+*.gsm
+
+# Models, arrays and archives
+*.bin
+*.ckpt
+*.joblib
+*.npy
+*.npz
+*.onnx
+*.parquet
+*.pkl
+*.pt
+*.pth
+*.safetensors
+*.gz
+*.tar
+*.zip
+
+# Credentials
+.env
+.env.*
+*.key
+*.pem
+
+# LaTeX by-products
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

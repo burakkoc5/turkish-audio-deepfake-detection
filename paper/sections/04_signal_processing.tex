@@ -1,0 +1,62 @@
+\section{Signal Processing and Feature Extraction}
+\subsection{Preprocessing}
+Channels are averaged and resampled to 16~kHz by a polyphase Kaiser low-pass filter with 80~dB stop-band attenuation. Levels of 10-ms frames define active speech: a frame is active if it lies within 40~dB of the loudest frame, and the limit rises in noisy recordings. Silence is trimmed to at most 0.1~s at each edge. With active level $A$ and peak $P$ in dBFS, the gain is $\min(-20-A,\,-1-P)$~dB. The active level of $-20$~dBFS is thus a target, not a guarantee: the $-1$~dBFS peak limit keeps 14.6\% of the Common Voice, 7.4\% of the Alania and 10.3\% of the MMS clips below it.
+
+\subsection{Short-Time Spectrum}
+Frames of $L=400$ samples (25~ms) with a hop of $S=160$ (10~ms) are weighted by the periodic Hann window $w[n]=\tfrac12-\tfrac12\cos(2\pi n/L)$ and zero-padded to $K=512$:
+\begin{equation}
+X[t,k]=\sum_{n=0}^{L-1}x[tS+n]\,w[n]\,e^{-j2\pi kn/K}.
+\label{eq:stft}
+\end{equation}
+The power spectrum is $P[t,k]=|X[t,k]|^2/\sum_n w^2[n]$.
+
+\subsection{Filterbanks and Cepstra}
+Triangular filters $H_m$ between 0 and 8~kHz with unit peak give log energies
+\begin{equation}
+E[t,m]=\ln\max\Bigl(\sum_{k=0}^{K/2}H_m[k]\,P[t,k],\;10^{-10}\Bigr).
+\label{eq:fbank}
+\end{equation}
+MFCC and LFCC use $M=40$ filters and differ only in spacing: equal steps on the Mel scale $2595\log_{10}(1+f/700)$~\cite{davis1980} or in Hz. The linear scale keeps resolution at high frequencies, where vocoder artifacts may occur. An orthonormal DCT-II decorrelates the energies:
+\begin{equation}
+C[t,q]=s_q\sum_{m=0}^{M-1}E[t,m]\cos\frac{\pi q(2m+1)}{2M}
+\label{eq:dct}
+\end{equation}
+for $q=0,\dots,19$, with $s_0=\sqrt{1/M}$ and $s_q=\sqrt{2/M}$ otherwise. Regression over $\pm2$ frames describes the dynamics,
+\begin{equation}
+\Delta[t]=\frac{\sum_{n=1}^{2}n\,(C[t+n]-C[t-n])}{2\sum_{n=1}^{2}n^2},
+\label{eq:delta}
+\end{equation}
+and is applied twice for $\Delta\Delta$. The CNN receives (\ref{eq:fbank}) directly, with 80 Mel filters.
+
+\subsection{Linear Prediction}
+Linear prediction models a frame as an all-pole filter driven by an excitation~\cite{makhoul1975}. For the windowed frame $\tilde{x}_t$ and order $p=16$ the residual is
+\begin{equation}
+e_t[n]=\tilde{x}_t[n]+\sum_{i=1}^{p}a_i\,\tilde{x}_t[n-i].
+\label{eq:lpc}
+\end{equation}
+The coefficients minimize $\sum_n e_t^2[n]$. With the autocorrelation $r[l]$ and $\mathcal{E}_0=r[0]$, the Levinson--Durbin recursion solves the normal equations in $O(p^2)$ operations:
+\begin{equation}
+k_i=-\frac{r[i]+\sum_{j=1}^{i-1}a_j^{(i-1)}r[i-j]}{\mathcal{E}_{i-1}},\quad \mathcal{E}_i=\mathcal{E}_{i-1}(1-k_i^2),
+\label{eq:levinson}
+\end{equation}
+with $a_i^{(i)}=k_i$ and $a_j^{(i)}=a_j^{(i-1)}+k_i a_{i-j}^{(i-1)}$. Frames below $-80$~dBFS or with $|k_i|\ge1$ are excluded. Five residual values describe the excitation: log energy, prediction gain, kurtosis, crest factor and zero-crossing rate.
+
+\subsection{Pooling and Numerical Validation}
+For frame features $\mathbf{f}_t$ the clip vector is
+\begin{equation}
+\mathbf{z}=[\boldsymbol{\mu};\boldsymbol{\sigma}],\quad
+\boldsymbol{\mu}=\tfrac1T\sum_t\mathbf{f}_t,\quad
+\boldsymbol{\sigma}^2=\tfrac1T\sum_t(\mathbf{f}_t-\boldsymbol{\mu})^2,
+\label{eq:pool}
+\end{equation}
+which gives the 282 values in Table~\ref{tab:features}. The project code implements all steps except the FFT kernel (NumPy), resampling filter (SciPy) and classifiers (scikit-learn, PyTorch).
+
+On 150 training clips the results were compared with independent computations: SciPy for STFT and DCT, separately built filterbanks, and a direct Toeplitz solver for LPC. All deviations are below the test limits.
+
+\begin{table}[t]
+\caption{Feature groups and largest deviation from an independent reference (150 training clips). The STFT deviation is relative; the others are absolute.}
+\label{tab:features}
+\centering
+\setlength{\tabcolsep}{4pt}
+\input{tables/tab2_features}
+\end{table}

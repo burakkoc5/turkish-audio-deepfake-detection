@@ -1,0 +1,8 @@
+rule,value,limit,result
+"speech band change, dB",0.0,0.5,pass
+"C50 change, dB",0.02091,1.0,pass
+"decay time change, relative",0.00182,0.05,pass
+"largest time shift in the speech band, samples",0.0,1.0,pass
+rumble gap Alania - real after (limit: before),0.0,0.22556,pass
+median envelope correlation loss,-0.00195,0.01,pass
+damaged outputs,0.0,0.0,pass

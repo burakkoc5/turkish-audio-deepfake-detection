@@ -1,0 +1,35 @@
+stage,check,violations,result
+embeddings,Clips without a passed record,0,pass
+embeddings,Clips outside the sealed training and validation parts,0,pass
+embeddings,Test clips in the cache log,0,pass
+embeddings,"Records with other settings, code or audio",0,pass
+embeddings,Stored embeddings that differ from their hash,0,pass
+embeddings,Manifest lines that differ from the cache,0,pass
+embeddings,Unexpected shape or type,0,pass
+embeddings,Values that are NaN or infinite,0,pass
+embeddings,Empty embeddings,0,pass
+embeddings,Negative standard deviations,0,pass
+embeddings,Constant dimensions,0,pass
+embeddings,Duplicate embeddings of different clips,0,pass
+embeddings,Repeated clips off by more than 1e-4,0,pass
+embeddings,Clips off by more than 1e-4 with another thread count,0,pass
+embeddings,Single-file inference off by more than 1e-4,0,pass
+embeddings,Embedding functions that take more than audio,0,pass
+embeddings,Weights changed,0,pass
+model,Modules in training mode,0,pass
+model,Parameters that require gradients,0,pass
+model,Weights not in CPU float32,0,pass
+model,Architecture differs from 12 layers of 768,0,pass
+model,hidden_states[k] is not the output of Transformer layer k,0,pass
+model,Frame count differs from the length formula,0,pass
+model,The official feature extractor changes the samples,0,pass
+model,Weights changed by the forward passes,0,pass
+padding,Repeated clips with any difference,0,pass
+padding,Padding-free batches off by more than 1e-4 (relative L2),0,pass
+padding,Unpadded clip in a mixed batch off by more than 1e-4,0,pass
+cache,The run was not interrupted part-way,0,pass
+cache,Finished clips computed again after the restart,0,pass
+cache,Resumed cache differs from an uninterrupted one,0,pass
+cache,Damaged clip not found or not repaired,0,pass
+cache,Complete cache computed again,0,pass
+cache,Changed settings accepted,0,pass

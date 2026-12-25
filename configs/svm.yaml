@@ -1,0 +1,28 @@
+# Classical SVM baselines. Clean training audio, no augmentation.
+version: "1.0.0"
+seed: 42
+positive_class: synthetic      # Label 1; a higher score means more synthetic.
+baseline:
+  kernel: rbf
+  C: 1.0
+  gamma: scale                 # 1 / (d * variance of the scaled training matrix) = 1 / d
+  class_weight: null
+  tol: 0.001
+  shrinking: true
+cache_size_mb: 600             # Speed only.
+workers: 4
+feature_sets:                  # name: [feature group, leave out energy columns, expected size]
+  SVM-1: [F1, false, 40]
+  SVM-2: [F2, false, 120]
+  SVM-3: [F3, false, 40]
+  SVM-4: [F4, false, 120]
+  SVM-5: [F5, false, 32]
+  SVM-6: [F6, false, 10]
+  SVM-7: [F7, false, 282]
+  SVM-8: [F7, true, 268]
+main_model: SVM-7              # Chosen before any SVM was trained.
+sensitivity:                   # Main model only; nine settings, compared by common-validation ROC-AUC.
+  C: [0.1, 1.0, 10.0]
+  gamma_times_d: [0.1, 1.0, 10.0]
+bootstrap:
+  draws: 2000

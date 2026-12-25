@@ -1,0 +1,43 @@
+% Final report, CS568 Speech Processing. Compile with pdfLaTeX and BibTeX.
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\hyphenation{Turk-ish}
+
+\newcommand{\repository}{\url{https://github.com/burakkoc5/turkish-audio-deepfake-detection}}
+
+\begin{document}
+
+\title{Beyond High AUC: Evaluating Turkish Audio Deepfake Detection on Unseen Generators and Channels}
+
+\author{\IEEEauthorblockN{Burak Ko\c{c}}
+\IEEEauthorblockA{Department of Computer Engineering\\
+TED University\\
+Ankara, T\"{u}rkiye}}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_signal_processing}
+\input{sections/05_models}
+\input{sections/06_design}
+\input{sections/07_results}
+\input{sections/08_discussion}
+\input{sections/09_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

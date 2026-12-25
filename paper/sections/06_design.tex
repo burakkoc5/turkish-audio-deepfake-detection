@@ -1,0 +1,15 @@
+\section{Experimental Design}
+\textbf{Training conditions.} \emph{Clean} training uses the 8,000 clips of a set. \emph{Augmented} training adds one distorted copy of each: MP3 or Opus coding, point-source noise at 5--20~dB, or a simulated room. All detectors see the same copies.
+
+\textbf{Held-out tests.} The channel tests use distortions absent from training: G.711 A-law, GSM 06.10 full rate, DEMAND noise at 5--20~dB, and convolution with 246 measured room responses. Codecs were run in software.
+
+\textbf{Shortcut experiments.} (i)~Diagnostic classifiers see only seven recording measurements (duration, silence, level, bandwidth) or only text length. (ii)~Detectors trained on raw audio, with or without matching, are tested on raw and controlled versions of the same clips. (iii)~Frequencies above 6.5~kHz are strongly suppressed by a low-pass filter (design attenuation 100~dB). (iv)~Leading silence is cut at test time.
+
+\textbf{Metrics.} The area under the ROC curve (AUC) is the probability that a random synthetic clip scores above a random genuine one, with ties counted as one half; it needs no threshold. The false negative rate (FNR) is the share of synthetic clips missed, recall is $1-\mathrm{FNR}$, and the false positive rate (FPR) is the share of genuine clips flagged; F1 is the harmonic mean of precision and recall. The EER is the error where FNR equals FPR. It is descriptive, because its threshold comes from the \emph{test} scores. Decisions ($s\ge\theta$ means synthetic) use a \emph{frozen} threshold $\theta$, the EER point of the common validation clips for the same training.
+
+\textbf{Primary hypothesis.} M6 has a higher AUC than M5 under unseen codecs and noise. The estimand is
+\begin{equation}
+\delta=\frac13\sum_{c\in\mathcal{C}}\bigl(\mathrm{AUC}^{\mathrm{M6}}_c-\mathrm{AUC}^{\mathrm{M5}}_c\bigr)
+\label{eq:delta_auc}
+\end{equation}
+with $\mathcal{C}=\{\text{G.711, GSM, DEMAND}\}$, augmented training, set~A and seed~42. The hypothesis counts as supported only if the 95\% confidence interval lies above zero. Intervals come from a paired cluster bootstrap~\cite{efron1986} with 10,000 resamples of speakers and voices (2,000 for the leading-silence test). Holm's procedure~\cite{holm1979} corrects three secondary families: M6 against M5 per channel, augmented against clean training, and XTTS against Alania. Everything else is exploratory. Seeds 43 and 44 show variability, not a confidence interval. The protocol was fixed before any final test score was computed but after validation results were known; it is not an independent preregistration.

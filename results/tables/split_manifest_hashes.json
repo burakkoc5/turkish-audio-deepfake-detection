@@ -1,0 +1,13 @@
+{
+  "note": "SHA-256 of the local split manifests, for comparison with a rebuild. The manifests are not published.",
+  "seed": 42,
+  "sha256": {
+    "split_master.csv": "daf3e1233c9be1c107d1c324ffd158d51597902d47c4af2039459f5074713996",
+    "split_dataset_a.csv": "d0588c7788f7a2c78304521136b4bab6f682dd29245b11d3c8681323459b1714",
+    "split_dataset_b.csv": "3e51bc6b94a41fce83386eca06f90182df3c7b9ced45f5d189179c68ebae5d38",
+    "split_common_evaluation.csv": "e1f5443c20f88397efcc4cf883e7f7aa36d2dadfa34795db391219742705781b",
+    "xtts_test_plan.csv": "55d68e2bcd4441c48c771f0bdfcac16b8b403961ac6a09099ba4a6a9db47a9f9",
+    "candidate_pool.csv": "f485d4ceb878245a92ee5b6e0dcfbc5dd0802fa1ce0ca6946e0041f93c5b6d21",
+    "text_groups.csv": "932b4b4477db7413c36d40698263c74bdaaf98e2be87a9b2756a8ea113fa74f6"
+  }
+}

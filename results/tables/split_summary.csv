@@ -1,0 +1,24 @@
+dataset,split,source,clips,hours,speakers,max_clips_per_speaker,median_clips_per_speaker,share_of_top_10_speakers,text_groups,codec_32kHz_48kbps,codec_48kHz_64kbps
+A,train,common_voice,4000,4.97,907,19,3,0.0455,4000,2810,1190
+A,train,alania,3000,2.717,1673,6,2,0.0173,3000,,
+A,train,mms,1000,1.112,1,1000,1000,1.0,1000,,
+B,train,common_voice,4000,4.97,907,19,3,0.0455,4000,2810,1190
+B,train,alania,4000,3.647,1888,7,2.0,0.0165,4000,,
+A,validation,common_voice,500,0.622,108,17,3.0,0.274,500,315,185
+A,validation,alania,400,0.361,225,4,2,0.1,400,,
+A,validation,mms,100,0.111,1,100,100,1.0,100,,
+B,validation,common_voice,500,0.622,108,17,3.0,0.274,500,315,185
+B,validation,alania,500,0.454,251,6,2,0.096,500,,
+common,validation,common_voice,400,0.497,98,13,3.0,0.285,400,255,145
+common,validation,alania,400,0.361,225,4,2,0.1,400,,
+MMS only,validation,common_voice,100,0.124,64,5,1.0,0.32,100,60,40
+MMS only,validation,mms,100,0.111,1,100,100,1.0,100,,
+A,test,common_voice,500,0.619,117,17,3,0.264,500,316,184
+A,test,alania,400,0.365,229,4,2,0.0875,400,,
+A,test,mms,100,0.114,1,100,100,1.0,100,,
+B,test,common_voice,500,0.619,117,17,3,0.264,500,316,184
+B,test,alania,500,0.46,256,5,2.0,0.082,500,,
+common,test,common_voice,400,0.494,105,16,3,0.2675,400,249,151
+common,test,alania,400,0.365,229,4,2,0.0875,400,,
+MMS only,test,common_voice,100,0.125,64,6,1.0,0.32,100,67,33
+MMS only,test,mms,100,0.114,1,100,100,1.0,100,,

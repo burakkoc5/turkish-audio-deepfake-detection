@@ -1,0 +1,19 @@
+# Compact CNN on 80-band log-Mel. Clean training audio, no augmentation.
+version: "1.0.0"
+positive_class: synthetic      # Label 1; a higher logit means more synthetic.
+architecture:
+  bands: 80
+  channels: [16, 32, 64, 128]  # One block each: 3x3 conv, masked batch norm, ReLU, 2x2 max pooling.
+  dropout: 0.3
+training:
+  optimizer: AdamW
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 32
+  max_epochs: 25
+  patience: 5                  # Epochs without a lower common-validation BCE loss.
+  gradient_clip_norm: 5.0
+  bucket_batches: 8            # Clips are shuffled, then sorted by length inside groups of 8 batches.
+primary_seed: 42
+extra_seeds: [43, 44]          # Repeats only; the primary seed stays the main result.
+threads: 8                     # Set by `train_cnn.py benchmark`.

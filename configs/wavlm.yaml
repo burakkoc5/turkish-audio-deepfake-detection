@@ -1,0 +1,17 @@
+# Frozen WavLM Base Plus embeddings. No value depends on labels or class results.
+version: "1.0.0"
+model:
+  id: microsoft/wavlm-base-plus
+  revision: 4c66d4806a428f2e922ccfa1a962776e232d487b
+  weights_sha256: 3bb273a6ace99408b50cfc81afdbb7ef2de02da2eab0234e18db608ce692fe51
+  config_sha256: fea6df1c2700a3954fc07e70588aecc9055eeb28db2ff57151a2db0d19180ed4
+  feature_extractor_sha256: 99272fe8ccfab114b68b478681ea47ee3a1ce62bb788cb92dd6e4f69fb1f1da2
+preprocessing_version: "1.0.0"
+rate_hz: 16000
+layers: [3, 6, 9, 12]        # hidden_states[k] is the output of Transformer layer k; index 0 is the input of layer 1.
+reference_layer: 12
+hidden_size: 768
+pooling: mean_std            # Mean, then population standard deviation, over all frames of the clip.
+dtype: float32
+batch_size: 1                # Padding changes the embeddings even with an attention mask.
+threads: 12                  # Set by `extract_wavlm.py benchmark`.

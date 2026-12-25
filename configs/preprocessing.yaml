@@ -1,0 +1,26 @@
+# Shared preprocessing. Fixed on training clips only (pilot).
+version: "1.0.0"
+target_rate_hz: 16000
+resampling:
+  passband: 0.95                 # Share of the lower Nyquist frequency that is kept flat.
+  stopband_attenuation_db: 80.0
+activity:
+  frame_seconds: 0.01
+  range_db: 40.0                 # Speech is within this range of the loudest frame.
+  noise_percentile: 10
+  noise_margin_db: 10.0          # Raise the threshold above the noise of the recording.
+  min_range_db: 30.0             # The threshold never comes closer to the loudest frame.
+  min_run_frames: 3              # Shorter bursts are clicks,
+  max_gap_frames: 35             # unless they are this close to speech (stop releases).
+  min_peak_frame_dbfs: -60.0
+trim:
+  max_edge_seconds: 0.1
+level:
+  active_rms_dbfs: -20.0
+  peak_limit_dbfs: -1.0
+clipping:
+  input_full_scale: 0.999
+quality:
+  min_processed_seconds: 0.5
+codec_history:                   # Dataset construction only, never at inference.
+  applies_to: [alania, mms]

@@ -1,0 +1,7 @@
+\begin{abstract}
+Voice cloning makes telephone fraud more convincing, and detectors of synthetic speech are often judged by how well they rank recordings. This paper asks whether such scores stay meaningful for Turkish speech when the generator or the channel changes. A controlled dataset combines Common Voice with two Turkish synthesis sources, separates speakers and designed voices, and matches duration and text length. Four detectors are compared at thresholds fixed on validation data: a support vector machine on cepstral and linear-prediction features, a log-Mel CNN, a classifier on frozen WavLM representations (M5), and a proposed hybrid of WavLM and classical features (M6). All reach an AUC of at least 0.9998 on the known generator. Under simulated GSM coding, M5 keeps an AUC of 0.998 but misses 157 of 400 synthetic clips. The primary hypothesis was not supported: classical features did not raise the mean AUC under unseen codecs and noise (difference $-0.0008$, 95\% CI $[-0.0018, +0.00005]$). A gain in measured rooms is a secondary finding. Detectors should be tested at a fixed threshold in every intended channel, not by AUC alone.
+\end{abstract}
+
+\begin{IEEEkeywords}
+audio deepfake detection, Turkish speech, LFCC, linear prediction, WavLM, channel robustness, threshold transfer
+\end{IEEEkeywords}

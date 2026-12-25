@@ -1,0 +1,39 @@
+check,scope,violations,expected,result,note
+class counts train,A,0,0,pass,"CV/Alania/MMS = (4000, 3000, 1000)"
+class counts validation,A,0,0,pass,"CV/Alania/MMS = (500, 400, 100)"
+class counts test,A,0,0,pass,"CV/Alania/MMS = (500, 400, 100)"
+class counts train,B,0,0,pass,"CV/Alania/MMS = (4000, 4000, 0)"
+class counts validation,B,0,0,pass,"CV/Alania/MMS = (500, 500, 0)"
+class counts test,B,0,0,pass,"CV/Alania/MMS = (500, 500, 0)"
+master equals union of A and B,A+B,0,0,pass,
+duplicate sample IDs,A+B,0,0,pass,
+Common Voice clips or splits differ between A and B,A vs B,0,0,pass,
+Alania clips of A missing from the same split of B,A vs B,0,0,pass,
+MMS clips in B,B,0,0,pass,
+pairs that break the pairing rules,A+B,0,0,pass,
+client_id in several splits (original metadata),A+B,0,0,pass,1132 identities
+client_id missing,A+B,0,0,pass,
+voice_id in several splits (original metadata),A+B,0,0,pass,2395 identities
+voice_id missing,A+B,0,0,pass,
+MMS voice in several splits,A,1,1,pass,Documented exception: the model has one voice
+Common Voice speakers above 20 clips,A+B,0,0,pass,maximum 19
+text_group in several splits,A+B,0,0,pass,
+exact text in several splits (original text),A+B,0,0,pass,
+manifest text differs from original text,A+B,0,0,pass,
+"similar texts (Jaccard >= 0.7) in different splits, recomputed",A+B,0,0,pass,
+identical audio in several splits,A+B,0,0,pass,11200 clips decoded
+identical audio inside one split,A+B,0,0,pass,
+selected clips with an exclusion reason,A+B,0,0,pass,
+44.1 kHz Common Voice clips without the D25 reason,pool,0,0,pass,55 clips excluded
+44.1 kHz clips selected,A+B,0,0,pass,
+selected clips outside their own zone,pool,0,0,pass,
+speaker in several E08 zones,pool,0,0,pass,
+text_group in several E08 zones,pool,0,0,pass,
+MMS linked_real_ids that are unknown or in another text zone,pool,0,0,pass,3763 links
+XTTS reference voices in train or validation,XTTS plan,0,0,pass,229 voices
+XTTS test or reference text groups in train or validation,XTTS plan,0,0,pass,
+XTTS references used as split clips,XTTS plan,0,0,pass,
+XTTS reference is the target clip,XTTS plan,0,0,pass,400 planned clips
+XTTS reference has the target text,XTTS plan,0,0,pass,
+XTTS reference has another voice_id (original metadata),XTTS plan,0,0,pass,
+text groups differ from networkx components,text groups,0,0,pass,

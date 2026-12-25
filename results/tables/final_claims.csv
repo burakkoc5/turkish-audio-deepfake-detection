@@ -1,0 +1,93 @@
+claim,file,filter,column,statistic,rows,expected
+C1,results/tables/final_primary.csv,,auc_left,value,1,0.997546
+C1,results/tables/final_primary.csv,,auc_right,value,1,0.998367
+C1,results/tables/final_primary.csv,,auc_difference,value,1,-0.000821
+C1,results/tables/final_primary.csv,,auc_ci_low,value,1,-0.001831
+C1,results/tables/final_primary.csv,,auc_ci_high,value,1,0.000046
+C1,results/tables/final_primary.csv,,auc_p,value,1,0.064394
+C1,results/tables/final_primary.csv,,eer_left,value,1,0.023333
+C1,results/tables/final_primary.csv,,eer_right,value,1,0.018333
+C1,results/tables/final_primary.csv,,eer_difference,value,1,0.005
+C1,results/tables/final_primary.csv,,eer_ci_low,value,1,-0.003333
+C1,results/tables/final_primary.csv,,eer_ci_high,value,1,0.013057
+C1,results/tables/final_primary.csv,,supported,value,1,0
+C2,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=g711+gsm+noise;subset=common,auc_difference,min,6,-0.002529
+C2,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=g711+gsm+noise;subset=common,auc_difference,max,6,-0.000521
+C2,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=g711+gsm+noise;subset=common,auc_ci_high,min,6,-0.001303
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_left,value,1,0.996944
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_right,value,1,0.986006
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_difference,value,1,0.010938
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_ci_low,value,1,0.005188
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_ci_high,value,1,0.01774
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,auc_p_holm,value,1,0.0008
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common;dataset=A;seed=42,eer_difference,value,1,-0.03
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common,auc_difference,min,6,0.005325
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common,auc_difference,max,6,0.01155
+C3,results/tables/final_comparisons.csv,comparison=M6 against M5;trained=E05;arm=reverb;subset=common,auc_ci_low,min,6,0.001616
+C4,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=common,auc,min,16,0.999875
+C4,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=common,miss,max,16,2
+C4,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=common,false_alarm,max,16,5
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,auc,min,16,0.98955
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,auc,max,16,0.999287
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,miss,min,16,17
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,miss,max,16,84
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,false_alarm,max,16,5
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,eer,min,16,0.015
+C5,results/tables/final_results.csv,model=SVM-7|CNN|M5|M6;seed=42;trained=clean|E05;threshold_policy=frozen;arm=clean;subset=xtts,eer,max,16,0.05
+C5,results/tables/final_comparisons.csv,family=S3,auc_difference,min,8,-0.008763
+C5,results/tables/final_comparisons.csv,family=S3,auc_difference,max,8,-0.000675
+C5,results/tables/final_comparisons.csv,family=S3,auc_p_holm,max,8,0.0016
+C6,results/tables/final_results.csv,trained=clean;seed=42;threshold_policy=frozen;arm=clean;subset=mms;model=SVM-7;dataset=B,miss,value,1,92
+C6,results/tables/final_results.csv,trained=clean;seed=42;threshold_policy=frozen;arm=clean;subset=mms;model=SVM-7;dataset=A,miss,value,1,0
+C6,results/tables/final_results.csv,trained=clean|E05;seed=42;threshold_policy=frozen;arm=clean;subset=mms;model=M5|M6;dataset=B,miss,min,4,4
+C6,results/tables/final_results.csv,trained=clean|E05;seed=42;threshold_policy=frozen;arm=clean;subset=mms;model=M5|M6;dataset=B,miss,max,4,8
+C7,results/tables/final_comparisons.csv,family=S2,auc_difference,min,4,0.004804
+C7,results/tables/final_comparisons.csv,family=S2,auc_difference,max,4,0.046231
+C7,results/tables/final_comparisons.csv,family=S2,auc_p_holm,max,4,0.0008
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=SVM-7|CNN|M5|M6,miss,min,4,157
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=SVM-7|CNN|M5|M6,miss,max,4,400
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=SVM-7,miss,value,1,400
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=SVM-7,auc,value,1,0.57815
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=CNN,miss,value,1,346
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=CNN,auc,value,1,0.9676
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=M5,miss,value,1,157
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=M5,auc,value,1,0.997787
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=M6,miss,value,1,159
+C8,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=gsm;subset=common;model=M6,auc,value,1,0.996069
+C9,results/tables/final_results.csv,model=SVM-7;seed=42;trained=clean|E05;threshold_policy=frozen;arm=g711|gsm;subset=common,auc,min,8,0.553981
+C9,results/tables/final_results.csv,model=SVM-7;seed=42;trained=clean|E05;threshold_policy=frozen;arm=g711|gsm;subset=common,auc,max,8,0.619769
+C10,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=noise;subset=common;model=SVM-7,false_alarm,value,1,153
+C10,results/tables/final_results.csv,trained=E05;dataset=A;seed=42;threshold_policy=frozen;arm=noise;subset=common;model=CNN,false_alarm,value,1,173
+C10,results/tables/final_results.csv,trained=clean;dataset=A;seed=42;threshold_policy=frozen;arm=noise;subset=common;model=SVM-7,false_alarm,value,1,56
+C10,results/tables/final_results.csv,trained=clean;dataset=A;seed=42;threshold_policy=frozen;arm=noise;subset=common;model=CNN,false_alarm,value,1,40
+C11,results/tables/final_comparisons.csv,comparison=E09b: without leading silence against main test;subset=xtts;seed=42;model=SVM-7,auc_difference,min,4,-0.0492
+C11,results/tables/final_comparisons.csv,comparison=E09b: without leading silence against main test;subset=xtts;seed=42;model=SVM-7,auc_difference,max,4,-0.022069
+C11,results/tables/final_comparisons.csv,comparison=E09b: without leading silence against main test;subset=xtts;seed=42;model=CNN|M5|M6,auc_difference,min,12,-0.003456
+C11,results/tables/final_comparisons.csv,comparison=E09b: without leading silence against main test;subset=xtts;seed=42;model=CNN|M5|M6,auc_difference,max,12,-0.00085
+C11,results/tables/final_comparisons.csv,comparison=E09b: without leading silence against main test;subset=xtts;seed=42;model=SVM-7|CNN|M5|M6,auc_ci_high,max,16,-0.000076
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=matched_raw;model=SVM-7|CNN|M5|M6,auc,min,16,1
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=clean;model=SVM-7|CNN,auc,min,8,0.747188
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=clean;model=SVM-7|CNN,auc,max,8,0.923
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=clean;model=SVM-7|CNN,miss,min,8,259
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=clean;model=SVM-7|CNN,miss,max,8,395
+C12,results/tables/final_results.csv,trained=E08M|E08U;seed=42;threshold_policy=frozen;subset=common;arm=clean;model=M5|M6,auc,min,8,0.997325
+C13,results/tables/final_e01.csv,preprocessing=after;features=E01a;subset=common,auc,min,2,0.863163
+C13,results/tables/final_e01.csv,preprocessing=after;features=E01a;subset=common,auc,max,2,0.869019
+C13,results/tables/final_e01.csv,preprocessing=after;features=E01a;subset=xtts,auc,min,2,0.893406
+C13,results/tables/final_e01.csv,preprocessing=after;features=E01a;subset=xtts,auc,max,2,0.89565
+C13,results/tables/final_e01.csv,preprocessing=before;features=E01a;subset=common,auc,min,2,0.940525
+C13,results/tables/final_e01.csv,preprocessing=before;features=E01a;subset=common,auc,max,2,0.986313
+C13,results/tables/final_e01.csv,features=E01b;subset=common,auc,min,4,0.549159
+C13,results/tables/final_e01.csv,features=E01b;subset=common,auc,max,4,0.551603
+C14,results/tables/final_results.csv,trained=E07;seed=42;threshold_policy=frozen;arm=lowpass;subset=common;model=SVM-7|CNN|M5|M6,auc,min,8,0.999944
+C14,results/tables/final_results.csv,trained=clean;seed=42;threshold_policy=frozen;arm=lowpass;subset=common;model=SVM-7,auc,min,2,0.770056
+C14,results/tables/final_results.csv,trained=clean;seed=42;threshold_policy=frozen;arm=lowpass;subset=common;model=SVM-7,auc,max,2,0.770631
+C15,results/tables/final_results.csv,trained=E09;seed=42;threshold_policy=frozen;arm=margin0;subset=common;model=SVM-7|CNN|M5|M6,auc,min,8,0.999731
+C16,results/tables/final_comparisons.csv,comparison=E02: LFCC against MFCC;model=SVM-4;arm=g711+gsm+noise;subset=common,auc_difference,min,2,-0.090744
+C16,results/tables/final_comparisons.csv,comparison=E02: LFCC against MFCC;model=SVM-4;arm=g711+gsm+noise;subset=common,auc_difference,max,2,-0.066731
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=CNN,miss_min,value,1,53
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=CNN,miss_max,value,1,346
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=M5,miss_min,value,1,138
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=M5,miss_max,value,1,158
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=M6,miss_min,value,1,159
+C17,results/tables/final_seed_spread.csv,trained=E05;dataset=A;arm=gsm;subset=common;threshold_policy=frozen;model=M6,miss_max,value,1,266

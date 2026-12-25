@@ -1,0 +1,46 @@
+# Robustness material for E05 and for the later augmentation training. Fixed before any
+# distorted clip existed. No value may be chosen from detector scores.
+# 1.1.0: RWCP type4 rooms removed after a technical check of 1.0.0. No detector had been run.
+version: "1.1.0"
+preprocessing_version: "1.0.0"
+input: clean clips after preprocessing 1.0.0   # Speech level is known and long real edges cannot become a cue.
+output: >
+  Same start, end and length as the clean clip; the constant codec delay is removed. Then the
+  level rule of preprocessing 1.0.0 (active RMS -20 dBFS, peak at most -1 dBFS). No second trim:
+  on trimmed files it cut accepted speech in 34% of real but 6% of Alania test clips.
+seed_rule: "first 8 bytes of SHA256('robustness'|version|part|purpose|pair_id), big endian"
+pairing: all clips of one pair (real, Alania, MMS) get the same condition, parameters, noise position and room
+snr_db: [5, 10, 15, 20]          # Speech: active RMS from the shared activity rule. Noise: RMS over the clip.
+parts:
+  train:                         # One distorted copy per clip; each condition gets a quarter of the pairs.
+    conditions: {mp3: [32, 64], opus: [16, 24], noise: snr_db, reverb: null}
+    each_clip: one
+  validation:                    # Same kinds and collections as training, other noise files and rooms.
+    conditions: {mp3: [32, 64], opus: [16, 24], noise: snr_db, reverb: null}
+    each_clip: one
+  test:                          # Never in training: other codecs, noise recordings and rooms.
+    conditions: {g711: [64], gsm: [13], noise: snr_db, reverb: null}
+    each_clip: all
+codecs:                          # Rates in kbit/s. Input is resampled with the shared resampler.
+  mp3: {rate_hz: 16000, encoder: libmp3lame, extension: mp3, delay_samples: 1105}  # Measured, constant.
+  opus: {rate_hz: 16000, encoder: libopus, extension: opus, options: ["-application", "voip"], delay_samples: 0}
+  g711: {rate_hz: 8000, encoder: pcm_alaw, extension: wav, delay_samples: 0}      # A-law, the European variant.
+  gsm: {rate_hz: 8000, encoder: libgsm, extension: gsm, delay_samples: 0}         # Full rate, GSM 06.10.
+collections:
+  train: {noise: slr28_pointsource, rooms: slr28_simulated}
+  validation: {noise: slr28_pointsource, rooms: slr28_simulated}
+  test: {noise: demand, rooms: slr28_real}
+excluded_rooms:                  # Measured properties of the response files, not of any clip or class.
+  - _ane_                        # 41 RWCP anechoic responses: 0.1 s long, C50 23-43 dB, so no room effect.
+  - RWCP_type4                   # Boost below 60 Hz by 4-17 dB against the speech band: rumble, not room.
+validation_share_of_files: 0.15  # Noise files and simulated rooms reserved for validation.
+noise:
+  min_segment_rms_dbfs: -65.0    # Quieter segments are redrawn, at most 50 times.
+  fade_free_loop: true           # A noise file shorter than the clip is repeated.
+reverb:
+  align: strongest peak of the room response at time zero, output cut to the input length
+quality:                         # Technical only. A failing clip stays listed; nothing is replaced.
+  max_duration_change_seconds: 0.25
+  min_active_dbfs: -50.0
+  max_snr_error_db: 0.1
+  report_envelope_correlation_below: 0.5

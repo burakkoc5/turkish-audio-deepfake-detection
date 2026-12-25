@@ -1,0 +1,29 @@
+case,layer,clips,lowest_cosine,largest_abs_difference,median_relative_l2,largest_relative_l2
+"alone, repeated",3,9,1.00000000,0,0,0
+"alone, repeated",6,9,1.00000000,0,0,0
+"alone, repeated",9,9,1.00000000,0,0,0
+"alone, repeated",12,9,1.00000000,0,0,0
+equal lengths,3,9,1.00000000,2.57e-07,2.14e-07,2.74e-07
+equal lengths,6,9,1.00000000,2.38e-07,2.47e-07,2.8e-07
+equal lengths,9,9,1.00000000,8.94e-07,2.81e-07,3.2e-07
+equal lengths,12,9,1.00000000,1.55e-06,5.28e-07,1.07e-06
+with shorter clips,3,9,1.00000000,2.57e-07,2.14e-07,2.74e-07
+with shorter clips,6,9,1.00000000,2.38e-07,2.47e-07,2.8e-07
+with shorter clips,9,9,1.00000000,8.94e-07,2.81e-07,3.2e-07
+with shorter clips,12,9,1.00000000,1.55e-06,5.28e-07,1.07e-06
+with longer clips,3,9,0.93691246,0.437,0.169,0.361
+with longer clips,6,9,0.99345140,0.152,0.0537,0.114
+with longer clips,9,9,0.99682582,0.12,0.0459,0.0811
+with longer clips,12,9,0.99819758,0.108,0.0313,0.0606
+"with longer clips, pooling mask only",3,9,0.98484135,0.357,0.137,0.174
+"with longer clips, pooling mask only",6,9,0.99596072,0.198,0.0858,0.0901
+"with longer clips, pooling mask only",9,9,0.99301905,0.175,0.0962,0.12
+"with longer clips, pooling mask only",12,9,0.99526359,0.203,0.0757,0.0973
+"with longer clips, masked first normalisation",3,9,1.00000000,6.26e-07,3.96e-07,5.18e-07
+"with longer clips, masked first normalisation",6,9,1.00000000,4.77e-07,3.94e-07,5.08e-07
+"with longer clips, masked first normalisation",9,9,1.00000000,1.07e-06,4.23e-07,7.97e-07
+"with longer clips, masked first normalisation",12,9,1.00000000,1.61e-06,5.45e-07,1.13e-06
+reference: different clips of one source,3,9,0.93479832,0.979,0.281,0.369
+reference: different clips of one source,6,9,0.94615002,0.596,0.264,0.337
+reference: different clips of one source,9,9,0.94798487,0.631,0.271,0.322
+reference: different clips of one source,12,9,0.95730642,0.551,0.239,0.293

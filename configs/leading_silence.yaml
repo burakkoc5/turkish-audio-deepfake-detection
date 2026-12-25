@@ -1,0 +1,24 @@
+# E09b, leading-silence sensitivity. Test-time only; fixed before any final score.
+version: "1.1.0"
+changed: >
+  1.0.0 ran the activity rule again on the trimmed file. Its noise estimate then shifts, and it
+  removed audio that preprocessing 1.0.0 had accepted as speech in 135 real, 25 Alania and 33 XTTS
+  clips (up to 0.67 s). 1.1.0 uses the stored onset instead. Changed on these technical
+  measurements only, before any detector result.
+planned: after the technical statistics of the XTTS test clips were seen, before any detector result
+input: test clips after preprocessing 1.0.0 (400 pairs of real, Alania and XTTS)
+rule: >
+  The first active 10 ms frame is the one preprocessing 1.0.0 found and stored for the clip
+  (speech_start_s - trimmed_start_s, at most 0.1 s). The rule is not run a second time.
+  All samples before it are removed. No margin, fade, gain change or trailing trim.
+margin_seconds: 0.0
+onset_check:                     # Independent of the rule: energy in the removed part that could be speech.
+  above_peak_db: -45
+  above_noise_db: 6
+  min_frames: 5
+analysis:
+  comparisons: [real against Alania, real against XTTS]
+  models: every frozen model; seed 42 of SVM-7, CNN, M5 and M6 is the main result
+  thresholds: [0, frozen common-validation EER threshold]
+  measures: [ROC-AUC, EER, FPR, FNR, score change, changed decisions]
+  intervals: paired cluster bootstrap, 2000 draws, seed 42, speakers and voices as clusters, both conditions in the same draw

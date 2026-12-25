@@ -1,0 +1,57 @@
+# Final evaluation. Fixed before any final test clip was scored by any detector.
+# All validation results were known when this file was written. This is not an independent preregistration.
+version: "1.0.0"
+positive_class: synthetic          # A clip is called synthetic if score >= threshold.
+seeds: {primary: 42, repeats: [43, 44]}
+arms:                              # Test audio. No arm adds a clip that is not in the sealed test part or the XTTS plan.
+  clean: preprocessing 1.0.0, 1100 sealed test clips and 400 XTTS clips
+  g711: E05 test material 1.1.0, G.711 A-law, 1100 clips
+  gsm: E05 test material 1.1.0, GSM 06.10, 1100 clips
+  noise: E05 test material 1.1.0, DEMAND noise at 5, 10, 15 or 20 dB, 1100 clips
+  reverb: E05 test material 1.1.0, measured rooms, 1100 clips
+  lowpass: E07, the filter of phase6c.yaml on the clean test clips, 1100 clips
+  margin0: E09, preprocessing 1.0.0 with an edge margin of 0 s, 1100 clips
+  matched_raw: E08 condition M, the sealed test clips with only mono and 16 kHz, 1100 clips
+  onset: E09b protocol 1.1.0, 400 real, 400 Alania and 400 XTTS clips
+matrix:                            # training condition of the models: arms they are scored on
+  clean: {all: [clean, g711, gsm, noise, reverb, onset], E07_models: [lowpass], main_models: [margin0, matched_raw]}
+  E05: {all: [clean, g711, gsm, noise, reverb, onset]}
+  E07: {all: [clean, lowpass]}
+  E09: {all: [clean, margin0]}
+  E08M: {all: [clean, matched_raw]}
+  E08U: {all: [clean, matched_raw]}
+main_models: [SVM-7, CNN, M5, M6]
+E07_models: [SVM-1, SVM-2, SVM-3, SVM-4, SVM-5, SVM-6, SVM-7, SVM-8, CNN, M4, M5, M6]
+xtts_scored_by: [clean, E05]       # E07, E08 and E09 have no planned XTTS comparison, so none is made.
+excluded_models: SVM-7_A_tuned, SVM-7_B_tuned and the WavLM layer probes; they were sensitivity or selection runs
+e01: the seven audio, seven text and combined features, before and after preprocessing, clean arm only
+subsets:                           # human roles, synthetic role
+  common: 400 Common Voice and 400 Alania clips
+  own_A: common plus 100 Common Voice and 100 MMS clips; clean arm, models trained on A
+  own_B: common plus 100 Common Voice and 100 Alania clips; clean arm, models trained on B
+  mms: 100 Common Voice and 100 MMS clips
+  xtts: the 400 Common Voice clips of common and 400 XTTS clips; clean and onset arms
+  common_snr: 100 and 100 clips per level; noise arm
+primary:
+  hypothesis: M6 has a higher mean ROC-AUC than M5 under unseen codecs and noise
+  trained: E05
+  dataset: A
+  seed: 42
+  models: [M6, M5]
+  subset: common
+  arms: [g711, gsm, noise]         # Equal weights; the noise arm pools the four SNR levels.
+  effect: mean over arms of AUC(M6) - AUC(M5)
+  supported_if: the lower end of the 95% interval is above 0
+eer_difference: left minus right; a negative value favours the left model
+bootstrap:
+  draws: 10000
+  seed: 42
+  e09b_draws: 2000                 # Fixed earlier in leading_silence.yaml and kept.
+  clusters: Common Voice speaker, Alania voice, reference voice for XTTS, single clip for MMS
+  interval: percentile, 2.5 and 97.5
+  pairing: the same cluster weights for every model and arm that holds the same clips
+  p_value: two-sided, 2 x min(share of draws <= 0, share of draws >= 0), one draw added to each count, at most 1
+secondary_families:                # Holm correction inside each family, on the ROC-AUC difference; dataset A, seed 42
+  S1: M6 against M5, E05 training, separately for g711, gsm, noise and reverb
+  S2: E05 against clean training, mean of g711, gsm and noise, for each main model
+  S3: XTTS against Alania with the same real clips and voices, clean arm, clean and E05 training, for each main model

@@ -1,0 +1,21 @@
+{
+ "accepted": true,
+ "filter": {
+  "material_version": "1.2.0",
+  "type": "butterworth_highpass",
+  "order": 4,
+  "cutoff_hz": 60.0,
+  "application": "causal",
+  "alignment": "time zero is the strongest peak of the unfiltered response, as in material 1.1.0",
+  "history": "The first pilot filtered before the alignment and failed the peak-shift rule (27 samples): in 30 of 1115 responses two almost equal peaks changed rank. The filter itself was not changed. The second pilot failed two rules because the measurement filtered a signal cut at its peak. An independent spectral measure gave 0.0 dB; zeros are now put in front. No limit was changed.\n",
+  "pilot_pairs": 100,
+  "accept": {
+   "max_speech_band_change_db": 0.5,
+   "max_c50_change_db": 1.0,
+   "max_decay_time_change": 0.05,
+   "max_time_shift_samples": 1,
+   "rumble_gap": "smaller than before between Alania and real clips",
+   "envelope_correlation": "median not lower than before by more than 0.01"
+  }
+ }
+}

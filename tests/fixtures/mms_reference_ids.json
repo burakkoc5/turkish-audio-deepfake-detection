@@ -1,0 +1,156 @@
+{
+ "sources": {
+  "infer.py": "https://raw.githubusercontent.com/facebookresearch/fairseq/533644c3fb0e74c6c8aa3c1db663478bc3957bb2/examples/mms/tts/infer.py",
+  "commons.py": "https://raw.githubusercontent.com/jaywalnut310/vits/2f0e29bd84f4584d1ffc98a94e843ba7e9f4513c/commons.py",
+  "vocab.txt": "https://huggingface.co/facebook/mms-tts/resolve/44cc7fb408064ef9ea6e7c59130d88cac1274671/models/tur/vocab.txt",
+  "config.json": "https://huggingface.co/facebook/mms-tts/resolve/44cc7fb408064ef9ea6e7c59130d88cac1274671/models/tur/config.json"
+ },
+ "cases": {
+  "d": {
+   "synthesis_text": "d",
+   "reference_ids": [
+    0,
+    0,
+    0
+   ]
+  },
+  "dede": {
+   "synthesis_text": "dede",
+   "reference_ids": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    2,
+    0
+   ]
+  },
+  "düdük": {
+   "synthesis_text": "düdük",
+   "reference_ids": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    6,
+    0,
+    32,
+    0
+   ]
+  },
+  "dondurma": {
+   "synthesis_text": "dondurma",
+   "reference_ids": [
+    0,
+    0,
+    0,
+    39,
+    0,
+    5,
+    0,
+    0,
+    0,
+    30,
+    0,
+    17,
+    0,
+    20,
+    0,
+    31,
+    0
+   ]
+  },
+  "iddia": {
+   "synthesis_text": "iddia",
+   "reference_ids": [
+    0,
+    11,
+    0,
+    0,
+    0,
+    0,
+    0,
+    11,
+    0,
+    31,
+    0
+   ]
+  },
+  "reddetmek": {
+   "synthesis_text": "reddetmek",
+   "reference_ids": [
+    0,
+    17,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    38,
+    0,
+    20,
+    0,
+    2,
+    0,
+    32,
+    0
+   ]
+  },
+  "ad": {
+   "synthesis_text": "ad",
+   "reference_ids": [
+    0,
+    31,
+    0,
+    0,
+    0
+   ]
+  },
+  "IŞIK": {
+   "synthesis_text": "ışık",
+   "reference_ids": [
+    0,
+    9,
+    0,
+    3,
+    0,
+    9,
+    0,
+    32,
+    0
+   ]
+  },
+  "İstanbul": {
+   "synthesis_text": "istanbul",
+   "reference_ids": [
+    0,
+    11,
+    0,
+    41,
+    0,
+    38,
+    0,
+    31,
+    0,
+    5,
+    0,
+    10,
+    0,
+    30,
+    0,
+    36,
+    0
+   ]
+  }
+ }
+}

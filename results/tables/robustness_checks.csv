@@ -1,0 +1,21 @@
+check,violations,result
+clips missing from the plan or the manifest,0,pass
+failed clips,0,pass
+plan differs from a new draw with the same settings,0,pass
+manifest parameters differ from the plan,0,pass
+clips in another part than the sealed split,0,pass
+pairs with unequal conditions or parameters,0,pass
+pair sources that differ from the clean pair,0,pass
+codecs in both training or validation and test,0,pass
+noise recordings with the same audio in two parts,0,pass
+room responses with the same audio in two parts,0,pass
+rooms in two parts,0,pass
+XTTS clips in the robustness material,0,pass
+"output hash, clean hash or format wrong",0,pass
+length differs from the clean clip,0,pass
+output identical to the clean clip,0,pass
+excluded room responses in use,0,pass
+peak above the limit,0,pass
+level differs from -20 dBFS without a peak limit,0,pass
+SNR recovered from the finished file off by more than 0.1 dB,0,pass
+split seal broken,0,pass

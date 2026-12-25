@@ -1,0 +1,134 @@
+dataset,split,comparison,metric,n_left,n_right,mean_left,mean_right,smd,ks,smd_target_met
+A,train,real vs all synthetic,trimmed_duration,4000,4000,3.3429,3.2811,0.0469,0.0658,True
+A,train,real vs all synthetic,duration,4000,4000,4.4733,3.4459,0.7436,0.3525,
+A,train,real vs all synthetic,text_chars,4000,4000,48.874,49.2863,-0.0205,0.0292,True
+A,train,real vs all synthetic,chars_per_active_s_40db,4000,4000,17.3676,17.4781,-0.0506,0.0483,
+A,train,real vs all synthetic,rms_dbfs,4000,4000,-23.775,-20.8757,-0.7906,0.5068,
+A,train,real vs all synthetic,edge_silence_s_40db,4000,4000,1.3183,0.3133,1.8909,0.7043,
+A,train,real vs all synthetic,bandwidth_hz,4000,4000,10435.4952,13819.3798,-1.0614,0.5877,
+A,train,real_core vs alania,trimmed_duration,3000,3000,3.3407,3.2583,0.0638,0.0877,True
+A,train,real_core vs alania,duration,3000,3000,4.4584,3.2599,0.8965,0.4223,
+A,train,real_core vs alania,text_chars,3000,3000,48.95,49.5027,-0.0283,0.039,True
+A,train,real_core vs alania,chars_per_active_s_40db,3000,3000,17.4242,17.588,-0.0716,0.0667,
+A,train,real_core vs alania,rms_dbfs,3000,3000,-23.7508,-20.7755,-0.8093,0.5567,
+A,train,real_core vs alania,edge_silence_s_40db,3000,3000,1.3051,0.1334,2.4323,0.9527,
+A,train,real_core vs alania,bandwidth_hz,3000,3000,10472.0587,15759.173,-2.385,0.828,
+A,train,real_swap vs mms,trimmed_duration,1000,1000,3.3495,3.3496,-0.0001,0.006,True
+A,train,real_swap vs mms,duration,1000,1000,4.5182,4.0039,0.3577,0.171,
+A,train,real_swap vs mms,text_chars,1000,1000,48.646,48.637,0.0004,0.003,True
+A,train,real_swap vs mms,chars_per_active_s_40db,1000,1000,17.1977,17.1483,0.0273,0.033,
+A,train,real_swap vs mms,rms_dbfs,1000,1000,-23.8477,-21.1761,-0.7356,0.454,
+A,train,real_swap vs mms,edge_silence_s_40db,1000,1000,1.3579,0.8531,1.0334,0.653,
+A,train,real_swap vs mms,bandwidth_hz,1000,1000,10325.805,8000.0,1.2751,0.764,
+B,train,real vs all synthetic,trimmed_duration,4000,4000,3.3429,3.2802,0.0476,0.066,True
+B,train,real vs all synthetic,duration,4000,4000,4.4733,3.282,0.8758,0.4022,
+B,train,real vs all synthetic,text_chars,4000,4000,48.874,49.2903,-0.0207,0.0295,True
+B,train,real vs all synthetic,chars_per_active_s_40db,4000,4000,17.3676,17.4053,-0.0171,0.0365,
+B,train,real vs all synthetic,rms_dbfs,4000,4000,-23.775,-20.7935,-0.8184,0.5557,
+B,train,real vs all synthetic,edge_silence_s_40db,4000,4000,1.3183,0.1349,2.4582,0.9543,
+B,train,real vs all synthetic,bandwidth_hz,4000,4000,10435.4952,15771.8635,-2.4181,0.8332,
+B,train,mms (A) vs its alania replacement (B),trimmed_duration,1000,1000,3.3496,3.3459,0.0027,0.009,True
+B,train,mms (A) vs its alania replacement (B),duration,1000,1000,4.0039,3.3481,0.4682,0.202,
+B,train,mms (A) vs its alania replacement (B),text_chars,1000,1000,48.637,48.653,-0.0007,0.005,True
+B,train,mms (A) vs its alania replacement (B),chars_per_active_s_40db,1000,1000,17.1483,16.8573,0.159,0.076,
+B,train,mms (A) vs its alania replacement (B),rms_dbfs,1000,1000,-21.1761,-20.8474,-0.3201,0.34,
+B,train,mms (A) vs its alania replacement (B),edge_silence_s_40db,1000,1000,0.8531,0.1393,6.7865,1.0,
+B,train,mms (A) vs its alania replacement (B),bandwidth_hz,1000,1000,8000.0,15809.935,-6.5848,0.999,
+A,validation,real vs all synthetic,trimmed_duration,500,500,3.316,3.2689,0.0364,0.062,True
+A,validation,real vs all synthetic,duration,500,500,4.4754,3.3962,0.802,0.378,
+A,validation,real vs all synthetic,text_chars,500,500,49.282,49.464,-0.0092,0.018,True
+A,validation,real vs all synthetic,chars_per_active_s_40db,500,500,17.5694,17.6422,-0.0354,0.038,
+A,validation,real vs all synthetic,rms_dbfs,500,500,-23.5393,-20.8688,-0.7853,0.524,
+A,validation,real vs all synthetic,edge_silence_s_40db,500,500,1.3455,0.2757,2.0206,0.746,
+A,validation,real vs all synthetic,bandwidth_hz,500,500,10272.78,14103.908,-1.2492,0.62,
+A,validation,real_core vs alania,trimmed_duration,400,400,3.3062,3.2468,0.0459,0.08,True
+A,validation,real_core vs alania,duration,400,400,4.4759,3.2487,0.9261,0.4375,
+A,validation,real_core vs alania,text_chars,400,400,49.325,49.5475,-0.0112,0.025,True
+A,validation,real_core vs alania,chars_per_active_s_40db,400,400,17.6175,17.7167,-0.0477,0.045,
+A,validation,real_core vs alania,rms_dbfs,400,400,-23.3263,-20.8,-0.858,0.5725,
+A,validation,real_core vs alania,edge_silence_s_40db,400,400,1.3569,0.1378,2.5254,0.9475,
+A,validation,real_core vs alania,bandwidth_hz,400,400,10244.68,15629.885,-2.4359,0.8275,
+A,validation,real_swap vs mms,trimmed_duration,100,100,3.3553,3.3577,-0.0019,0.04,True
+A,validation,real_swap vs mms,duration,100,100,4.4732,3.9861,0.3602,0.23,
+A,validation,real_swap vs mms,text_chars,100,100,49.11,49.13,-0.001,0.02,True
+A,validation,real_swap vs mms,chars_per_active_s_40db,100,100,17.3767,17.3439,0.0168,0.11,
+A,validation,real_swap vs mms,rms_dbfs,100,100,-24.3916,-21.1442,-0.6796,0.46,
+A,validation,real_swap vs mms,edge_silence_s_40db,100,100,1.2999,0.8274,0.8926,0.68,
+A,validation,real_swap vs mms,bandwidth_hz,100,100,10385.18,8000.0,1.1665,0.72,
+B,validation,real vs all synthetic,trimmed_duration,500,500,3.316,3.2643,0.04,0.066,True
+B,validation,real vs all synthetic,duration,500,500,4.4754,3.2663,0.9102,0.424,
+B,validation,real vs all synthetic,text_chars,500,500,49.282,49.494,-0.0107,0.02,True
+B,validation,real vs all synthetic,chars_per_active_s_40db,500,500,17.5694,17.5645,0.0024,0.044,
+B,validation,real vs all synthetic,rms_dbfs,500,500,-23.5393,-20.8088,-0.806,0.568,
+B,validation,real vs all synthetic,edge_silence_s_40db,500,500,1.3455,0.138,2.4598,0.946,
+B,validation,real vs all synthetic,bandwidth_hz,500,500,10272.78,15656.868,-2.4253,0.82,
+B,validation,mms (A) vs its alania replacement (B),trimmed_duration,100,100,3.3577,3.3347,0.0178,0.04,True
+B,validation,mms (A) vs its alania replacement (B),duration,100,100,3.9861,3.3366,0.5022,0.29,
+B,validation,mms (A) vs its alania replacement (B),text_chars,100,100,49.13,49.28,-0.0074,0.02,True
+B,validation,mms (A) vs its alania replacement (B),chars_per_active_s_40db,100,100,17.3439,16.9554,0.2305,0.18,
+B,validation,mms (A) vs its alania replacement (B),rms_dbfs,100,100,-21.1442,-20.8444,-0.2809,0.38,
+B,validation,mms (A) vs its alania replacement (B),edge_silence_s_40db,100,100,0.8274,0.1386,7.5296,1.0,
+B,validation,mms (A) vs its alania replacement (B),bandwidth_hz,100,100,8000.0,15764.8,-7.9902,1.0,
+common,validation,real vs all synthetic,trimmed_duration,400,400,3.3062,3.2468,0.0459,0.08,True
+common,validation,real vs all synthetic,duration,400,400,4.4759,3.2487,0.9261,0.4375,
+common,validation,real vs all synthetic,text_chars,400,400,49.325,49.5475,-0.0112,0.025,True
+common,validation,real vs all synthetic,chars_per_active_s_40db,400,400,17.6175,17.7167,-0.0477,0.045,
+common,validation,real vs all synthetic,rms_dbfs,400,400,-23.3263,-20.8,-0.858,0.5725,
+common,validation,real vs all synthetic,edge_silence_s_40db,400,400,1.3569,0.1378,2.5254,0.9475,
+common,validation,real vs all synthetic,bandwidth_hz,400,400,10244.68,15629.885,-2.4359,0.8275,
+MMS only,validation,real vs all synthetic,trimmed_duration,100,100,3.3553,3.3577,-0.0019,0.04,True
+MMS only,validation,real vs all synthetic,duration,100,100,4.4732,3.9861,0.3602,0.23,
+MMS only,validation,real vs all synthetic,text_chars,100,100,49.11,49.13,-0.001,0.02,True
+MMS only,validation,real vs all synthetic,chars_per_active_s_40db,100,100,17.3767,17.3439,0.0168,0.11,
+MMS only,validation,real vs all synthetic,rms_dbfs,100,100,-24.3916,-21.1442,-0.6796,0.46,
+MMS only,validation,real vs all synthetic,edge_silence_s_40db,100,100,1.2999,0.8274,0.8926,0.68,
+MMS only,validation,real vs all synthetic,bandwidth_hz,100,100,10385.18,8000.0,1.1665,0.72,
+A,test,real vs all synthetic,trimmed_duration,500,500,3.351,3.315,0.0275,0.048,True
+A,test,real vs all synthetic,duration,500,500,4.4557,3.4472,0.7509,0.356,
+A,test,real vs all synthetic,text_chars,500,500,49.682,49.8,-0.006,0.014,True
+A,test,real vs all synthetic,chars_per_active_s_40db,500,500,17.265,17.4068,-0.0728,0.074,
+A,test,real vs all synthetic,rms_dbfs,500,500,-22.5339,-20.8041,-0.5399,0.44,
+A,test,real vs all synthetic,edge_silence_s_40db,500,500,1.2904,0.2792,1.9373,0.742,
+A,test,real vs all synthetic,bandwidth_hz,500,500,10937.314,14280.344,-1.0646,0.578,
+A,test,real_core vs alania,trimmed_duration,400,400,3.3297,3.2843,0.0348,0.06,True
+A,test,real_core vs alania,duration,400,400,4.4477,3.2862,0.8739,0.41,
+A,test,real_core vs alania,text_chars,400,400,49.7325,49.87,-0.007,0.0175,True
+A,test,real_core vs alania,chars_per_active_s_40db,400,400,17.3841,17.4656,-0.0408,0.07,
+A,test,real_core vs alania,rms_dbfs,400,400,-22.4429,-20.7138,-0.5696,0.5,
+A,test,real_core vs alania,edge_silence_s_40db,400,400,1.3042,0.1357,2.4162,0.9425,
+A,test,real_core vs alania,bandwidth_hz,400,400,10835.42,15850.43,-2.1777,0.7675,
+A,test,real_swap vs mms,trimmed_duration,100,100,3.4362,3.4382,-0.0015,0.05,True
+A,test,real_swap vs mms,duration,100,100,4.4878,4.0912,0.3034,0.19,
+A,test,real_swap vs mms,text_chars,100,100,49.48,49.52,-0.002,0.02,True
+A,test,real_swap vs mms,chars_per_active_s_40db,100,100,16.7889,17.1716,-0.2251,0.12,
+A,test,real_swap vs mms,rms_dbfs,100,100,-22.8978,-21.1654,-0.456,0.36,
+A,test,real_swap vs mms,edge_silence_s_40db,100,100,1.2352,0.853,0.8132,0.65,
+A,test,real_swap vs mms,bandwidth_hz,100,100,11344.89,8000.0,1.836,0.89,
+B,test,real vs all synthetic,trimmed_duration,500,500,3.351,3.3098,0.0316,0.048,True
+B,test,real vs all synthetic,duration,500,500,4.4557,3.3116,0.8663,0.408,
+B,test,real vs all synthetic,text_chars,500,500,49.682,49.84,-0.008,0.014,True
+B,test,real vs all synthetic,chars_per_active_s_40db,500,500,17.265,17.2825,-0.0088,0.052,
+B,test,real vs all synthetic,rms_dbfs,500,500,-22.5339,-20.7088,-0.5735,0.496,
+B,test,real vs all synthetic,edge_silence_s_40db,500,500,1.2904,0.1338,2.4117,0.942,
+B,test,real vs all synthetic,bandwidth_hz,500,500,10937.314,15854.2,-2.1726,0.766,
+B,test,mms (A) vs its alania replacement (B),trimmed_duration,100,100,3.4382,3.412,0.02,0.04,True
+B,test,mms (A) vs its alania replacement (B),duration,100,100,4.0912,3.4136,0.5164,0.3,
+B,test,mms (A) vs its alania replacement (B),text_chars,100,100,49.52,49.72,-0.0101,0.02,True
+B,test,mms (A) vs its alania replacement (B),chars_per_active_s_40db,100,100,17.1716,16.5502,0.3542,0.19,
+B,test,mms (A) vs its alania replacement (B),rms_dbfs,100,100,-21.1654,-20.689,-0.5208,0.39,
+B,test,mms (A) vs its alania replacement (B),edge_silence_s_40db,100,100,0.853,0.1264,7.7199,1.0,
+B,test,mms (A) vs its alania replacement (B),bandwidth_hz,100,100,8000.0,15869.28,-7.7983,1.0,
+common,test,real vs all synthetic,trimmed_duration,400,400,3.3297,3.2843,0.0348,0.06,True
+common,test,real vs all synthetic,duration,400,400,4.4477,3.2862,0.8739,0.41,
+common,test,real vs all synthetic,text_chars,400,400,49.7325,49.87,-0.007,0.0175,True
+common,test,real vs all synthetic,chars_per_active_s_40db,400,400,17.3841,17.4656,-0.0408,0.07,
+common,test,real vs all synthetic,rms_dbfs,400,400,-22.4429,-20.7138,-0.5696,0.5,
+common,test,real vs all synthetic,edge_silence_s_40db,400,400,1.3042,0.1357,2.4162,0.9425,
+common,test,real vs all synthetic,bandwidth_hz,400,400,10835.42,15850.43,-2.1777,0.7675,
+MMS only,test,real vs all synthetic,trimmed_duration,100,100,3.4362,3.4382,-0.0015,0.05,True
+MMS only,test,real vs all synthetic,duration,100,100,4.4878,4.0912,0.3034,0.19,
+MMS only,test,real vs all synthetic,text_chars,100,100,49.48,49.52,-0.002,0.02,True
+MMS only,test,real vs all synthetic,chars_per_active_s_40db,100,100,16.7889,17.1716,-0.2251,0.12,
+MMS only,test,real vs all synthetic,rms_dbfs,100,100,-22.8978,-21.1654,-0.456,0.36,
+MMS only,test,real vs all synthetic,edge_silence_s_40db,100,100,1.2352,0.853,0.8132,0.65,
+MMS only,test,real vs all synthetic,bandwidth_hz,100,100,11344.89,8000.0,1.836,0.89,

@@ -1,0 +1,10 @@
+source,filter_bank,clips,frames,frames_with_a_floored_filter,highest_filter_floored,lowest_filter_floored
+common_voice,"Mel, 40 filters (MFCC)",200,61903,0.0641,0.0481,0.0019
+common_voice,"Linear, 40 filters (LFCC)",200,61903,0.2762,0.2145,0.0003
+common_voice,"Mel, 80 filters (log-Mel)",200,61903,0.2258,0.1593,0.0051
+alania,"Mel, 40 filters (MFCC)",200,63236,0.0349,0.0066,0.0027
+alania,"Linear, 40 filters (LFCC)",200,63236,0.1314,0.0325,0.0006
+alania,"Mel, 80 filters (log-Mel)",200,63236,0.1369,0.0227,0.004
+mms,"Mel, 40 filters (MFCC)",200,60437,0.001,0.001,0.0
+mms,"Linear, 40 filters (LFCC)",200,60437,0.0661,0.0638,0.0
+mms,"Mel, 80 filters (log-Mel)",200,60437,0.0342,0.032,0.0001

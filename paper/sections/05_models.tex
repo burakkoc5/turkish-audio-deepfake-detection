@@ -1,0 +1,15 @@
+\section{Detection Models}
+All inputs (Fig.~\ref{fig:pipeline}) are standardized with training statistics.
+
+\textbf{SVM-7 (classical baseline)} uses the 282 values with an RBF kernel, $C=1$ and $\gamma=1/282$. \textbf{CNN (neural baseline)} has four blocks with 16, 32, 64 and 128 channels, each with a $3\times3$ convolution, batch normalization, ReLU and $2\times2$ max pooling, followed by global average pooling and dropout of 0.3 (97,521 parameters).
+
+\textbf{WavLM representation.} WavLM Base+~\cite{chen2022wavlm} is a pretrained Transformer encoder, used here as a fixed feature extractor without fine-tuning. Layers 3, 6, 9 and 12 were compared by the validation loss of a linear probe; layer~3 was best (0.0028; next: layer~6, 0.0129). Pooling (\ref{eq:pool}) of its 768 channels gives $\mathbf{z}_W\in\mathbb{R}^{1536}$. In a check with nine clips, padding changed layer-3 embeddings by up to 36\% even with an attention mask, so clips are encoded one at a time.
+
+\textbf{M5 and M6.} Both use a multilayer perceptron with hidden layers of 128 and 32 units, ReLU and dropout of 0.3 and 0.2. M5 receives the 1,536 values of $\mathbf{z}_W$. M6, the proposed system, receives 1,818 values, the fused vector
+\begin{equation}
+\mathbf{u}=[\mathbf{z}_W;\mathbf{z}_C]\in\mathbb{R}^{1818},\qquad s=g\bigl((\mathbf{u}-\boldsymbol{\mu}_{\mathrm{tr}})\oslash\boldsymbol{\sigma}_{\mathrm{tr}}\bigr),
+\label{eq:fusion}
+\end{equation}
+where $g$ is the perceptron, $\oslash$ is elementwise division and $s$ is a score, not a probability. The models have 200,897 and 236,993 weights. M4 is the same perceptron on $\mathbf{z}_C$ alone.
+
+\textbf{Training.} Neural models minimize binary cross-entropy with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$). The perceptrons use batches of 64, at most 40 epochs and a patience of 6; the CNN uses 32, 25 and 5. The checkpoint with the lowest loss on common validation clips is kept.

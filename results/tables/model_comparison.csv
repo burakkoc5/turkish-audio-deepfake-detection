@@ -1,0 +1,17 @@
+model,description,trained_on,mms_generator_seen_in_training,seed,common_auc,common_auc_ci_low,common_auc_ci_high,common_eer,common_missed_default,common_false_alarms_default,common_missed_frozen,common_false_alarms_frozen,mms_auc,mms_auc_ci_low,mms_auc_ci_high,mms_eer,mms_missed_default,mms_false_alarms_default,mms_missed_frozen,mms_false_alarms_frozen
+SVM-7,Classical SVM (SVM-7),A,1,42,0.99988,0.99961,1.0,0.005,3,1,2,2,1.0,1.0,1.0,0.0,0,0,0,0
+SVM-7,Classical SVM (SVM-7),B,0,42,1.0,1.0,1.0,0.0,1,0,0,0,0.9164,0.87,0.95384,0.14,92,0,89,0
+CNN,Log-Mel CNN,A,1,42,1.0,1.0,1.0,0.0,0,1,0,0,1.0,1.0,1.0,0.0,0,0,0,0
+CNN,Log-Mel CNN,B,0,42,1.0,1.0,1.0,0.0,0,0,0,0,0.9992,0.99701,1.0,0.01,30,0,21,0
+M1,Classical LR (M1),A,1,42,0.99928,0.99807,0.99995,0.0125,2,8,5,5,1.0,1.0,1.0,0.0,0,0,1,0
+M1,Classical LR (M1),B,0,42,0.99993,0.99975,1.0,0.005,4,0,2,2,0.9784,0.95851,0.99286,0.07,62,0,49,1
+M2,WavLM LR (M2),A,1,42,1.0,1.0,1.0,0.0,0,0,0,0,1.0,1.0,1.0,0.0,0,0,0,0
+M2,WavLM LR (M2),B,0,42,1.0,1.0,1.0,0.0,0,0,0,0,0.9998,0.99908,1.0,0.01,15,0,31,0
+M3,Hybrid LR (M3),A,1,42,1.0,1.0,1.0,0.0,0,1,0,0,1.0,1.0,1.0,0.0,0,0,0,0
+M3,Hybrid LR (M3),B,0,42,1.0,1.0,1.0,0.0,0,1,0,0,0.9999,0.99942,1.0,0.01,15,0,36,0
+M4,Classical MLP (M4),A,1,42,0.99982,0.99945,1.0,0.0075,2,3,3,3,1.0,1.0,1.0,0.0,0,1,0,1
+M4,Classical MLP (M4),B,0,42,0.99994,0.99978,1.0,0.005,2,3,2,2,0.9501,0.91575,0.9769,0.1,93,1,93,1
+M5,WavLM MLP (M5),A,1,42,1.0,1.0,1.0,0.0,0,0,0,0,1.0,1.0,1.0,0.0,0,0,0,0
+M5,WavLM MLP (M5),B,0,42,1.0,1.0,1.0,0.0,0,1,0,0,1.0,1.0,1.0,0.0,3,0,9,0
+M6,Hybrid MLP (M6),A,1,42,1.0,1.0,1.0,0.0,0,1,0,0,1.0,1.0,1.0,0.0,0,0,0,0
+M6,Hybrid MLP (M6),B,0,42,1.0,1.0,1.0,0.0,0,0,0,0,1.0,1.0,1.0,0.0,6,0,6,0

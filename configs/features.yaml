@@ -1,0 +1,26 @@
+# Classical speech features. No value depends on data or labels.
+version: "1.0.0"
+stft:
+  rate_hz: 16000
+  frame_length: 400        # 25 ms
+  frame_shift: 160         # 10 ms
+  fft_size: 512            # Zeros are appended to the 400 windowed samples.
+  window: hann_periodic
+  center: false
+cepstrum:                  # Shared by MFCC and LFCC; only the filter spacing differs.
+  filters: 40
+  coefficients: 20         # Includes C0.
+  low_hz: 0.0
+  high_hz: 8000.0
+  log_floor: 1.0e-10       # Natural logarithm of max(energy, floor).
+delta:
+  half_window: 2           # Regression over 5 frames, edge frames repeated.
+lpc:
+  order: 16
+  regularization: 1.0e-9   # r[0] is multiplied by 1 + this value (-90 dB white noise).
+  silent_mean_square: 1.0e-8   # Frames below -80 dBFS are left out of LPC statistics.
+log_mel:
+  filters: 80
+  low_hz: 0.0
+  high_hz: 8000.0
+  log_floor: 1.0e-10

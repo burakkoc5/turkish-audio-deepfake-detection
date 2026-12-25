@@ -1,0 +1,18 @@
+\section{Introduction}
+A cloned voice can impersonate a relative, a customer or a bank employee. Turkish news media have reported calls in which a familiar voice asks for an urgent money transfer~\cite{gunduz2025}. A useful detector must handle unknown synthesis systems, telephone codecs, noise and room echo. It must also decide: a ranking does not help someone who must judge one call.
+
+Published detectors reach very low error rates on familiar benchmarks~\cite{tak2022}, yet performance can collapse on recordings from other sources~\cite{muller2022} or rest on cues unrelated to synthesis. This paper studies three questions for Turkish:
+\begin{itemize}
+\item \textbf{RQ1.} Can differences in text, speaker identity or recording conditions explain part of the apparent detection performance?
+\item \textbf{RQ2.} How does performance change when synthetic speech comes from a generator never used for training or model selection?
+\item \textbf{RQ3.} Does adding classical acoustic information to learned speech representations improve robustness under unseen codecs and noise?
+\end{itemize}
+
+The contributions are a controlled Turkish evaluation of classical, neural and hybrid detectors on the same clips (Fig.~\ref{fig:pipeline}), and tests of recording shortcuts, unseen generators and channels, and threshold transfer. No new architecture is claimed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_pipeline}
+\caption{System overview. Orange: features computed by the project's own code. Green: learned representations. M5 and M6 share the classifier design and the WavLM input; M6 adds the 282 classical values.}
+\label{fig:pipeline}
+\end{figure*}

@@ -1,0 +1,9 @@
+check,violations,result
+clips other than 400 per source,0,pass
+pairs without all three sources,0,pass
+clean files changed since preprocessing 1.0.0,0,pass
+cut differs from the stored onset,0,pass
+samples after the onset changed,0,pass
+more than 0.1 s removed,0,pass
+possible speech in the removed part,0,pass
+protocol version other than 1.1.0,0,pass

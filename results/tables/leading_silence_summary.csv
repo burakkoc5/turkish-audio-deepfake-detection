@@ -1,0 +1,4 @@
+source,clips,clips_changed,onset_risk_clips,removed_p5_s,removed_median_s,removed_p95_s,removed_max_s,leading_before_p5_s,leading_before_median_s,leading_before_p95_s,leading_before_max_s,leading_after_p5_s,leading_after_median_s,leading_after_p95_s,leading_after_max_s
+common_voice,400,400,0,0.06,0.1,0.1,0.1,0.04,0.1,0.1,0.1,0.0,0.0,0.0,0.0
+alania,400,400,0,0.03,0.1,0.1,0.1,0.02,0.095,0.1,0.1,0.0,0.0,0.0,0.0
+xtts,400,400,0,0.02,0.03,0.05,0.1,0.02,0.03,0.05,0.09,0.0,0.0,0.0,0.0

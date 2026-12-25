@@ -1,0 +1,38 @@
+# XTTS-v2 generation. Used only for the unseen-generator test.
+# Written before any XTTS clip existed. No value may be chosen from detector scores.
+version: "1.0.0"
+model:
+  repository: coqui/XTTS-v2
+  revision: 6c2b0d75eae4b7047358e3b6bd9325f857d43f77
+  licence: Coqui Public Model License 1.0.0
+  files:                          # dvae.pth, mel_stats.pth and speakers_xtts.pth are not needed for voice cloning.
+    model.pth: c7ea20001c6a0a841c77e252d8409f6a74fb423e79b3206a0771ba5989776187
+    config.json: ef262b1454dd2a77e1461b0b2cd53e19b8a7624cc131b837d36df67356bc75e8   # Recorded at the first download, like the next three.
+    vocab.json: 928260878a59da8a72a2a5b7687fea29d5106137669d90945430fe17e415304a
+    LICENSE.txt: 190f6d7c19b8984f91b97712b94ce92d2b2e640fc677dacab966e955ece9d043
+    README.md: 1cfa85b3293f685b3a6537f8da3d94820fd111270e553589073885dea3facfb7
+  output_rate_hz: 24000
+generation:                       # Values of the published config.json, passed explicitly.
+  language: tr
+  conditioning: {gpt_cond_len: 30, gpt_cond_chunk_len: 4, max_ref_length: 30, sound_norm_refs: false}
+  inference: {temperature: 0.75, length_penalty: 1.0, repetition_penalty: 5.0, top_k: 50, top_p: 0.85,
+              do_sample: true, num_beams: 1, speed: 1.0, enable_text_splitting: false}
+seed_rule: "first 4 bytes of SHA256(repository|revision|sample_id|attempt), big endian"
+retry:
+  max_attempts: 3                 # Attempt 0, then new fixed seeds. The first attempt that passes is used.
+quality:                          # Technical checks only. A clip that fails all attempts stays in the manifest.
+  min_seconds: 0.5
+  min_rms_dbfs: -50.0
+  full_scale: 0.999
+  chars_per_active_second: [5, 30]   # Same limits as MMS; low values catch repeats, high values missing words.
+  max_edge_silence_seconds: 1.5
+  max_silence_ratio: 0.5             # Share of frames more than 40 dB below the loudest frame.
+runtime:
+  threads: 4                      # Fewest threads within 3% of the fastest (reports/xtts_benchmark.csv). Part of the settings hash.
+  processes: 1
+pilot:
+  clips: 20
+  reference_voices: 16               # Four voices are used twice, to exercise the conditioning cache.
+  reference_seconds: [7, 30]
+  seed: 42
+production_approved: true            # Set after the 20 pilot clips were checked by ear. If false, generate_xtts.py generate refuses to run.

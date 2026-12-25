@@ -1,0 +1,22 @@
+kind,check,scope,value,limit,result
+implementation,STFT vs scipy.signal.stft (relative to the largest magnitude),150 training clips,4.36312e-16,1e-12,pass
+implementation,MFCC vs transformers filters + scipy DCT,150 training clips,4.84945e-12,1e-06,pass
+implementation,LFCC vs numpy.interp filters + scipy DCT,150 training clips,9.04876e-12,1e-06,pass
+implementation,Log-Mel vs transformers filters,150 training clips,3.24896e-11,1e-06,pass
+implementation,LPC coefficients vs direct Toeplitz solution,150 training clips,7.5195e-06,1e-05,pass
+implementation,LPC prediction error vs direct Toeplitz solution (relative),150 training clips,1.00124e-07,1e-06,pass
+implementation,Largest reflection coefficient magnitude in valid frames (must stay below 1),150 training clips,0.999908,0.999999999,pass
+data,Clips without a passed result,10100 clips,0,0,pass
+data,Clips missing from or added to the manifest,10100 clips,0,0,pass
+data,Clips listed twice,10100 clips,0,0,pass
+data,Test clips in the manifest,10100 clips,0,0,pass
+data,"Manifest keys that differ from the current audio, settings or code",10100 clips,0,0,pass
+data,Feature files that differ from their logged hash,10100 clips,0,0,pass
+data,Vectors with a wrong size,10100 clips,0,0,pass
+data,Vectors with NaN or infinity,10100 clips,0,0,pass
+data,Log-Mel matrices with a wrong shape or type,10100 clips,0,0,pass
+data,Log-Mel matrices with NaN or infinity,10100 clips,0,0,pass
+data,Frame counts that differ from the clip length,10100 clips,0,0,pass
+data,Constant features in the training part,10100 clips,0,0,pass
+data,Identical feature pairs in the training part,10100 clips,0,0,pass
+data,Identical vectors of different clips,10100 clips,0,0,pass

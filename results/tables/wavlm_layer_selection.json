@@ -1,0 +1,19 @@
+{
+ "selected_layer": 3,
+ "reference_layer": 12,
+ "criterion": "mean common-validation BCE of the two WavLM-only probes (A and B)",
+ "mean_common_bce": {
+  "3": 0.0028394879825408724,
+  "6": 0.012886246647628193,
+  "9": 0.08931861911558481,
+  "12": 0.05655810802735259
+ },
+ "tie_order": [
+  12,
+  9,
+  6,
+  3
+ ],
+ "embedding_config_hash": "941e428159b15ddb",
+ "mms_validation_loaded": false
+}
