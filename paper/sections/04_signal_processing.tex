@@ -11,7 +11,7 @@ X[t,k]=\sum_{n=0}^{L-1}x[tS+n]\,w[n]\,e^{-j2\pi kn/K}.
 The power spectrum is $P[t,k]=|X[t,k]|^2/\sum_n w^2[n]$.
 
 \subsection{Filterbanks and Cepstra}
-Triangular filters $H_m$ between 0 and 8~kHz with unit peak give log energies
+Triangular filters $H_m$ (0--8~kHz, unit peak) give log energies
 \begin{equation}
 E[t,m]=\ln\max\Bigl(\sum_{k=0}^{K/2}H_m[k]\,P[t,k],\;10^{-10}\Bigr).
 \label{eq:fbank}

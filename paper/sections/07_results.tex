@@ -9,7 +9,7 @@
 
 \section{Results}
 \subsection{Known Generator}
-On clean Alania clips the four detectors reach an AUC of at least 0.9998, with at most 2 misses and 5 false alarms in 400 clips each (both sets and training conditions). This saturated test cannot rank the models. Table~\ref{tab:results} covers set~A and, for MMS only, set~B.
+On clean Alania clips all detectors reach an AUC of at least 0.9998, with at most 2 misses and 5 false alarms in 400 clips each (both sets and training conditions). This saturated test cannot rank the models. Table~\ref{tab:results} covers set~A and, for MMS only, set~B.
 
 \subsection{RQ2: Unseen Generators}
 XTTS lowers the AUC only slightly, to between 0.9896 and 0.9993 over both sets and training conditions. All eight differences to Alania in set~A are significant after Holm correction ($-0.0088$ to $-0.0007$, adjusted $p\le0.0016$). Decisions suffer more: over the same runs, 17 to 84 of 400 XTTS clips are missed, against at most 2 Alania clips.
@@ -19,7 +19,7 @@ With clean training, SVM-7 misses 92 of 100 MMS clips when MMS is absent from tr
 \subsection{Unseen Channels}
 \textbf{Classical features fail under telephone coding.} SVM-7 stays near chance for G.711 and GSM (AUC 0.55--0.62 over both sets) and, in set~A, misses every synthetic clip. M4, trained on clean audio, misses 399 and 400 of 400. Both codecs run at 8~kHz and cannot carry content above 4~kHz.
 
-\textbf{Augmentation helps on average, not everywhere.} In set~A, the mean AUC over the unseen codecs and noise is higher for all four detectors, by 0.0048 (M5) to 0.0462 (SVM-7), with adjusted $p\le0.0008$. For M5 the gain comes from noise; its GSM AUC falls from 0.99997 to 0.9978. DEMAND false alarms rise from 56 to 153 for SVM-7 and from 40 to 173 for the CNN.
+\textbf{Augmentation helps on average, not everywhere.} In set~A, the mean AUC over the unseen codecs and noise is higher for all four, by 0.0048 (M5) to 0.0462 (SVM-7), with adjusted $p\le0.0008$. For M5 the gain comes from noise; its GSM AUC falls from 0.99997 to 0.9978. DEMAND false alarms rise from 56 to 153 for SVM-7 and from 40 to 173 for the CNN.
 
 \textbf{Unseen generator and unseen channel.} When MMS clips are also GSM-coded, the augmented set~B models fail almost completely at the frozen threshold: with seed~42, M5 misses 98 of 100 clips (clean: 8) and M6 all 100 (clean: 7), at AUCs of 0.9875 and 0.9441. Seeds 43 and 44 give 96 and 98 misses for M5, 99 and 100 for M6. For comparison, the set~A models, which saw MMS in training, miss 54 (M5) and 66 (M6) with seed~42. MMS has a single synthetic voice, so broader conclusions are not possible.
 
@@ -44,7 +44,7 @@ AUC depends only on the order of the scores. If a channel lowers all scores by a
 \label{fig:forest}
 \end{figure}
 
-\textbf{Secondary finding.} In measured rooms M6 is better: 0.996944 against 0.986006, a difference of $+0.010938$ $[0.005188, 0.017740]$ with Holm-adjusted $p=0.0008$. The direction holds in all six runs. No other channel differs significantly.
+\textbf{Secondary finding.} In measured rooms M6 is better: 0.996944 against 0.986006, a gain of $+0.010938$ $[0.005188, 0.017740]$ with Holm-adjusted $p=0.0008$. This holds in all six runs. No other channel differs significantly.
 
 \subsection{RQ1: Shortcut Sensitivity}
 \textbf{Recording measurements.} The seven measurements separate genuine from Alania clips with an AUC of 0.94--0.99 before and 0.86--0.87 after preprocessing. For XTTS the value after preprocessing is 0.89--0.90. Text length alone gives 0.55.
