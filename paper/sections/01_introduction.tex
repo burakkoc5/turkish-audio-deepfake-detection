@@ -1,18 +1,16 @@
 \section{Introduction}
-A cloned voice can impersonate a relative, a customer or a bank employee. Turkish news media have reported calls in which a familiar voice asks for an urgent money transfer~\cite{gunduz2025}. A useful detector must handle unknown synthesis systems, telephone codecs, noise and room echo. It must also decide: a ranking does not help someone who must judge one call.
-
-Published detectors reach very low error rates on familiar benchmarks~\cite{tak2022}, yet performance can collapse on recordings from other sources~\cite{muller2022} or rest on cues unrelated to synthesis. This paper studies three questions for Turkish:
+Cloning a voice of family, bank employee or a client is now possible. Stories of fraud in Turkey using cloned voices have been reported in the media~\cite{gunduz2025}. To find real world application fake speech detectors must be effective against generators unseen in the training dataset as well as different types of compression, noise and room acoustics. Detectors must be able to classify single samples. Simply ranking samples is insufficient. Models which exhibit low error rates on known benchmarks~\cite{tak2022} may fail on unseen data~\cite{muller2022}. In the present work three questions are addressed:
 \begin{itemize}
-\item \textbf{RQ1.} Can differences in text, speaker identity or recording conditions explain part of the apparent detection performance?
-\item \textbf{RQ2.} How does performance change when synthetic speech comes from a generator never used for training or model selection?
-\item \textbf{RQ3.} Does adding classical acoustic information to learned speech representations improve robustness under unseen codecs and noise?
+\item \textbf{RQ1.} Do differences in acoustic, speaker and text properties of real and synthetic samples explain part of the detection performance?
+\item \textbf{RQ2.} How effective are detectors on synthetic samples generated with unseen generators?
+\item \textbf{RQ3.} Is combination of classic acoustic features with deep speech representations more effective against unseen codecs and noise?
 \end{itemize}
 
-The contributions are a controlled Turkish evaluation of classical, neural and hybrid detectors on the same clips (Fig.~\ref{fig:pipeline}), and tests of recording shortcuts, unseen generators and channels, and threshold transfer. No new architecture is claimed.
+The contribution of this study is multi-fold. We evaluated various models (Fig.~\ref{fig:pipeline}) for detection of synthetic Turkish speech, while testing various shortcuts, unseen speech generators and channels as well as fixed thresholds.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_pipeline}
-\caption{System overview. Orange: features computed by the project's own code. Green: learned representations. M5 and M6 share the classifier design and the WavLM input; M6 adds the 282 classical values.}
+\caption{Block diagram of the system. Custom implemented modules are represented in orange, while learned features are represented in green. Classifiers M5 and M6 share the same structure as well as WavLM features, while classifier M6 additionally uses 282 classical features.}
 \label{fig:pipeline}
 \end{figure*}

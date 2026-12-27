@@ -7,7 +7,7 @@ After the installation in the [README](../README.md):
 | Command | Checks | Needs |
 |---|---|---|
 | `python -X utf8 scripts/verify_results.py` | 92 stated values against the published tables | Python only |
-| `python -X utf8 scripts/check_paper_numbers.py` | 150 values in the paper text and settings against tables and configuration | PyYAML |
+| `python -X utf8 scripts/check_paper_numbers.py` | 211 values and statements in the paper text against tables, configuration and documents | PyYAML |
 | `python -X utf8 scripts/smoke_test.py` | Preprocessing, features and untrained models on generated audio | `requirements.txt`; FFmpeg for one step |
 | `python -X utf8 scripts/plot_results.py --output build/figures` | Redraws 12 result figures from the tables | `requirements.txt` |
 | `python -X utf8 scripts/make_paper_tables.py`, `scripts/make_paper_figures.py` | Rewrites tables and figures of the paper | `requirements.txt` |

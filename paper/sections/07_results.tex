@@ -1,5 +1,5 @@
 \begin{table*}[t]
-\caption{Final test results, seed 42. ROC-AUC is threshold-independent. EER (\%) is computed descriptively from the test scores. Miss (synthetic clips missed) and FA (genuine clips flagged) are counts at thresholds frozen on validation data, out of 400 clips per class (MMS: 100 per class). AUC values below 1 are not rounded up to 1.}
+\caption{Seed 42 final test results. ROC AUC of each system tested is reported. Equal error rates (\%) are calculated directly from the test data. Miss and FA (false alarm) correspond to the number of missed synthetic clips and flagged genuine clips according to the threshold chosen during validation, out of 400 clips (MMS: 100 clips) per class. AUC values below 1 are not rounded to 1.}
 \label{tab:results}
 \centering
 \footnotesize
@@ -9,50 +9,50 @@
 
 \section{Results}
 \subsection{Known Generator}
-On clean Alania clips all detectors reach an AUC of at least 0.9998, with at most 2 misses and 5 false alarms in 400 clips each (both sets and training conditions). This saturated test cannot rank the models. Table~\ref{tab:results} covers set~A and, for MMS only, set~B.
+On clean clips from the Alania dataset, all models achieved a minimum AUC of 0.9998, with the highest error being 2 misses and 5 false alarms out of 400 clips each across both training conditions and both sets. This condition is ineffective at discriminating models. See Table~\ref{tab:results} for results on set~A and set~B (MMS only).
 
 \subsection{RQ2: Unseen Generators}
-XTTS lowers the AUC only slightly, to between 0.9896 and 0.9993 over both sets and training conditions. All eight differences to Alania in set~A are significant after Holm correction ($-0.0088$ to $-0.0007$, adjusted $p\le0.0016$). Decisions suffer more: over the same runs, 17 to 84 of 400 XTTS clips are missed, against at most 2 Alania clips.
+Models tested on XTTS clips slightly decrease in performance with AUCs between 0.9896 and 0.9993. All comparisons to Alania in set~A are statistically significant. After Holm's correction, differences between $-0.0088$ and $-0.0007$ have adjusted $p$-value $\le0.0016$. Classification also drops as 17 to 84 out of 400 XTTS instances are missed in comparison to at most 2 Alania instances.
 
-With clean training, SVM-7 misses 92 of 100 MMS clips when MMS is absent from training (set~B) and none when it is present (set~A). On clean audio only, M5 and M6 trained on set~B miss few clips: 4 to 8 with seed~42 and 2 to 21 over three seeds (both training conditions).
+After clean training, SVM-7 is unable to detect 92 out of 100 MMS instances when they are not in the training set (set~B) but misses none when MMS is included in the training set (set~A). On clean audio, models M5 and M6 trained on set~B miss 4 to 8 instances for seed~42, and 2 to 21 instances across other seeds for both training scenarios.
 
 \subsection{Unseen Channels}
-\textbf{Classical features fail under telephone coding.} SVM-7 stays near chance for G.711 and GSM (AUC 0.55--0.62 over both sets) and, in set~A, misses every synthetic clip. M4, trained on clean audio, misses 399 and 400 of 400. Both codecs run at 8~kHz and cannot carry content above 4~kHz.
+\squeeze \textbf{Classical features.} SVM-7 displays poor performance when evaluated with G.711 and GSM codecs, producing AUC values in the 0.55--0.62 range. SVM-7 misses all synthetic examples on set~A. For both codecs, the synthetic examples are missed by clean-trained M4 as well (399 and 400 of 400, respectively). Codecs sample at 8~kHz and lose any frequency above 4~kHz.
 
-\textbf{Augmentation helps on average, not everywhere.} In set~A, the mean AUC over the unseen codecs and noise is higher for all four, by 0.0048 (M5) to 0.0462 (SVM-7), with adjusted $p\le0.0008$. For M5 the gain comes from noise; its GSM AUC falls from 0.99997 to 0.9978. DEMAND false alarms rise from 56 to 153 for SVM-7 and from 40 to 173 for the CNN.
+\squeeze \textbf{Data augmentation} on average increases the mean AUC of unseen codecs and noise by 0.0048 to 0.0462 (M5 to SVM-7) with adjusted $p\le0.0008$, on set~A. While AUC of M5 increased for noise, for GSM it decreased from 0.99997 to 0.9978. On DEMAND, false alarms increased from 56 to 153 for SVM-7 and from 40 to 173 for the CNN.
 
-\textbf{Unseen generator and unseen channel.} When MMS clips are also GSM-coded, the augmented set~B models fail almost completely at the frozen threshold: with seed~42, M5 misses 98 of 100 clips (clean: 8) and M6 all 100 (clean: 7), at AUCs of 0.9875 and 0.9441. Seeds 43 and 44 give 96 and 98 misses for M5, 99 and 100 for M6. For comparison, the set~A models, which saw MMS in training, miss 54 (M5) and 66 (M6) with seed~42. MMS has a single synthetic voice, so broader conclusions are not possible.
+\squeeze \textbf{Unseen generator and unseen channel.} For MMS clips coded with GSM, the augmented M5 and M6 on set~B miss almost all examples at the chosen threshold. For seed~42, M5 misses 98 examples of the 100 clips (clean: 8) and M6 misses all 100 clips (clean: 7) with corresponding AUC of 0.9875 and 0.9441. For seed 43 and 44, M5 misses 96 and 98 clips, respectively, while M6 misses 99 and 100. When trained on set~A, which contains MMS examples, models miss 54 (M5) and 66 (M6) examples for seed~42. MMS is a single voice system, thus making it impossible to extrapolate to multiple speaker scenarios.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig2_threshold}
-\caption{ROC-AUC (left) and synthetic clips missed at the frozen threshold (right) for the same scores (augmented training, set~A, seed 42). Under simulated GSM (shaded), M5 ranks almost perfectly but misses 39.25\% of 400 clips.}
+\caption{Performance assessment on augmented set~A, seed 42. Left: ROC-AUC and right: missed synthetic instances at the threshold chosen during validation. AUC of model M5 is near 1 in the case of simulation of GSM (shadowed area), but 39.25\% of synthetic instances are missed.}
 \label{fig:threshold}
 \end{figure}
 
-\textbf{High AUC does not ensure usable decisions.} This is the central result (Fig.~\ref{fig:threshold}). Under GSM, the augmented M5 has an AUC of 0.997787 and an EER of 2.25\%. At the frozen threshold it misses 157 of 400 synthetic clips (39.25\%) with no false alarm: accuracy is 80.375\%, recall 60.75\% and F1 0.756. M6 misses 159 and the CNN 346. Over three seeds the ranges are 138--158 for M5, 159--266 for M6 and 53--346 for the CNN; in set~B with seed~42, M5 misses 182 and M6 386. The protocol also fixed a second rule in advance, a threshold of zero. With it, M5 (set~A, seed~42) still misses 117 of 400 clips (29.25\%) at the same AUC. Both rules miss many clips, but the number depends on the threshold.
+\squeeze As demonstrated in Fig.~\ref{fig:threshold}, \textbf{a high AUC value does not ensure a low error rate in practice}. Under GSM, the augmented M5 achieves an AUC of 0.997787 and an EER of 2.25\%. At the selected threshold, M5 misses 157 of the 400 synthetic samples (39.25\%), without false alarms, corresponding to an accuracy of 80.375\% and recall of 60.75\%, F1 of 0.756. M6 and the CNN miss 159 and 346 examples respectively. Across three seeds, M5 missed 138--158 samples, M6 159--266 and the CNN 53--346. Trained on set~B with seed~42, M5 missed 182, whereas M6 missed 386.
 
-AUC depends only on the order of the scores. If a channel lowers all scores by a constant, the AUC does not change, but every synthetic score that falls below $\theta$ becomes a miss. The EER of 2.25\% shows only in retrospect that another threshold would have separated this test sample better; no GSM threshold was selected or validated.
+Applying the second predefined rule of a zero threshold, M5 (set~A, seed~42) missed 117 clips (29.25\%). Miss rate is determined by threshold. However, AUC is invariant to shifts in prediction values. Only relative ordering of scores is considered by AUC. Thus, lowering score values across the board will cause synthetic clips to be missed at threshold $\theta$, but leaves AUC unimpacted. EER of 2.25\% indicates that there may be threshold values other than the chosen one that may yield better performance. No such threshold has been validated for GSM.
 
 \subsection{RQ3: Primary Comparison of M6 and M5}
-\textbf{The primary hypothesis was not supported.} The mean AUC is 0.997546 for M6 and 0.998367 for M5. The difference is $\delta=-0.000821$, 95\% CI $[-0.001831,+0.000046]$, $p=0.064$ (Fig.~\ref{fig:forest}). The mean EER is 2.33\% against 1.83\%, a difference of $+0.50$ percentage points $[-0.33,+1.31]$. The interval contains zero; this does not prove equivalence. The point estimate favors M5 in all six runs (two sets, three seeds).
+\squeeze \textbf{The primary hypothesis was not supported.} Mean AUC for M6 was 0.997546 and for M5 was 0.998367. Difference was $\delta=-0.000821$, 95\% CI $[-0.001831,+0.000046]$, $p=0.064$ (Fig.~\ref{fig:forest}). Mean EER was 2.33\% for M6 and 1.83\% for M5, with a difference of $+0.50$ percentage points $[-0.33,+1.31]$. Zero was contained in both intervals, though this should not be interpreted as equivalence. Performance in all six trials (2 sets, 3 seeds) was superior for M5.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig3_m6_m5}
-\caption{AUC difference between M6 and M5 with 95\% bootstrap intervals (augmented training). Positive values favor M6. Only the first row decides the primary hypothesis. Secondary rows: set~A, seed~42. Exploratory rows repeat the primary measure, uncorrected.}
+\caption{AUC differences between M6 and M5 with 95\% bootstrap intervals (augmented training). A positive value favors M6. Only the first row of results is relevant to the primary hypothesis. The secondary rows represent set~A with seed~42. Exploratory results show the primary measure without any adjustment.}
 \label{fig:forest}
 \end{figure}
 
-\textbf{Secondary finding.} In measured rooms M6 is better: 0.996944 against 0.986006, a gain of $+0.010938$ $[0.005188, 0.017740]$ with Holm-adjusted $p=0.0008$. This holds in all six runs. No other channel differs significantly.
+\squeeze \textbf{Secondary finding.} In measured rooms M6 achieved higher AUC (0.996944) as compared to M5 (0.986006) resulting in a difference of $+0.010938$ $[0.005188,0.017740]$, Holm corrected $p$ value of 0.0008. Here superiority was shown by M6 in all six trials. No difference on the other channels was statistically significant.
 
 \subsection{RQ1: Shortcut Sensitivity}
-\textbf{Recording measurements.} The seven measurements separate genuine from Alania clips with an AUC of 0.94--0.99 before and 0.86--0.87 after preprocessing. For XTTS the value after preprocessing is 0.89--0.90. Text length alone gives 0.55.
+\textbf{Measures of the recordings.} Collectively, these seven measures differentiate Alania from genuine clips with an AUC of 0.94--0.99 prior to preprocessing and 0.86--0.87 after. For XTTS this is 0.89--0.90 after preprocessing. Text length alone produces an AUC of 0.55.
 
-\textbf{Uncontrolled training data.} Detectors trained on raw audio reach an AUC of 1.000 on raw test clips. On controlled versions of these clips, SVM-7 and the CNN drop to 0.75--0.92 and miss 259 to 395 of 400. M5 and M6 stay above 0.997.
+\squeeze \textbf{Raw training data.} Detectors trained on raw audio have an AUC of 1.000 on the raw test clips. SVM-7 and CNN have lower AUCs (0.75--0.92) on the controlled test clips, missing 259 to 395 of the 400 synthetic test clips, whereas M5 and M6 remain above 0.997.
 
-\textbf{Upper band.} With frequencies above 6.5~kHz suppressed at test time, the clean-trained SVM-7 of set~A has an AUC of 0.770. The CNN and M6 keep at least 0.998 but miss 179 and 98 clips, while M5 misses 2. Retrained on filtered audio, all four reach at least 0.9999 in both sets. On validation clips, the top four log-Mel bands still gave an AUC of 0.64--0.66, against 0.91--0.93 before filtering. Strong upper-band content is thus not necessary for the separation.
+\squeeze \textbf{High frequencies.} High frequency content, i.e., $>$6.5~kHz, was suppressed at test time. For set~A, the clean-trained SVM-7 drops to 0.770 AUC, whereas CNN and M6 remain at $>$0.998 AUC but miss 179 and 98 test clips, respectively. M5 missed only 2 test clips. Retrained on the filtered audio, all four classifiers score $>$0.9999 AUC on test clips. In validation clips, the top four log-Mel bands score 0.64--0.66 AUC, down from 0.91--0.93 AUC before filtering.
 
-\textbf{Leading silence.} After preprocessing, leading silence still separates XTTS from genuine clips with an AUC of 0.96. With this silence cut, the XTTS AUC is lower by 0.022--0.049 for SVM-7 and by 0.0009--0.0035 for the others (both sets and training conditions).
+\squeeze \textbf{Lead Silence.} Following preprocessing, genuine clips continue to be separated from XTTS clips with an AUC of 0.96 by lead silence alone. Removing lead silence dropped AUC by 0.022--0.049 for SVM-7 and 0.0009--0.0035 for the rest (both sets and conditions).
 
-\textbf{LFCC against MFCC.} LFCC had no consistent advantage. With dynamics and clean training, its mean AUC over unseen codecs and noise was lower by 0.067 (set~A) and 0.091 (set~B).
+\textbf{LFCC vs.\ MFCC.} LFCC had no clear advantage. Clean-trained, and with dynamic features, LFCC gave AUCs 0.067 and 0.091 lower than MFCC on unseen codecs and noise, for sets A and~B respectively.

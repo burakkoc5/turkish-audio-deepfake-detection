@@ -1,15 +1,15 @@
 \section{Detection Models}
-All inputs (Fig.~\ref{fig:pipeline}) are standardized with training statistics.
+The inputs presented in Fig.~\ref{fig:pipeline} are standardized with statistics of the training samples.
 
-\textbf{SVM-7 (classical baseline)} uses the 282 values with an RBF kernel, $C=1$ and $\gamma=1/282$. \textbf{CNN (neural baseline)} has four blocks with 16, 32, 64 and 128 channels, each with a $3\times3$ convolution, batch normalization, ReLU and $2\times2$ max pooling, followed by global average pooling and dropout of 0.3 (97,521 parameters).
+\textbf{SVM-7}, the classical baseline, was trained with 282 elements, RBF kernel, $C=1$, $\gamma=1/282$. Neural baseline \textbf{CNN} consists of four convolutional blocks with output channel dimensions of 16, 32, 64, and 128, respectively, using $3\times3$ kernels, batch normalization, ReLU activations and $2\times2$ max pooling. Global average pooling, dropout layer (30\%) and a fully connected output layer result in 97,521 total learnable parameters.
 
-\textbf{WavLM representation.} WavLM Base+~\cite{chen2022wavlm} is a pretrained Transformer encoder, used here as a fixed feature extractor without fine-tuning. Layers 3, 6, 9 and 12 were compared by the validation loss of a linear probe; layer~3 was best (0.0028; next: layer~6, 0.0129). Pooling (\ref{eq:pool}) of its 768 channels gives $\mathbf{z}_W\in\mathbb{R}^{1536}$. In a check with nine clips, padding changed layer-3 embeddings by up to 36\% even with an attention mask, so clips are encoded one at a time.
+\squeeze \textbf{WavLM representation.} WavLM Base+~\cite{chen2022wavlm} is a pretrained Transformer encoder which we employ as a fixed feature extractor. Layers 3, 6, 9 and 12 were evaluated using a linear probe on the validation set. Layer~3 was most effective with loss of 0.0028 (next: layer~6, loss 0.0129). Pooling (\ref{eq:pool}) of its 768 channels yields a 1536 dimensional embedding $\mathbf{z}_W$. For 9 clips in a check, use of padding resulted in deviations of layer~3 embeddings of up to 36\% in spite of use of attention masks. Therefore embeddings of each clip were created separately.
 
-\textbf{M5 and M6.} Both use a multilayer perceptron with hidden layers of 128 and 32 units, ReLU and dropout of 0.3 and 0.2. M5 receives the 1,536 values of $\mathbf{z}_W$. M6, the proposed system, receives 1,818 values, the fused vector
+\squeeze \textbf{M5 and M6} are MLPs with 128 and 32 nodes in hidden layers with ReLUs and dropout of 30\% and 20\% respectively. $\mathbf{z}_W$ with 1536 elements is the input to M5, while the fused vector
 \begin{equation}
 \mathbf{u}=[\mathbf{z}_W;\mathbf{z}_C]\in\mathbb{R}^{1818},\qquad s=g\bigl((\mathbf{u}-\boldsymbol{\mu}_{\mathrm{tr}})\oslash\boldsymbol{\sigma}_{\mathrm{tr}}\bigr),
 \label{eq:fusion}
 \end{equation}
-where $g$ is the perceptron, $\oslash$ is elementwise division and $s$ is a score, not a probability. The models have 200,897 and 236,993 weights. M4 is the same perceptron on $\mathbf{z}_C$ alone.
+is used as input to M6. $s$ is the output of the MLP $g$, a score and not a probability, with element wise division $\oslash$. 200,897 and 236,993 parameters are learned by M5 and M6 respectively. M4 is similar to M5 with input $\mathbf{z}_C$.
 
-\textbf{Training.} Neural models minimize binary cross-entropy with AdamW (learning rate $10^{-3}$, weight decay $10^{-4}$). The perceptrons use batches of 64, at most 40 epochs and a patience of 6; the CNN uses 32, 25 and 5. The checkpoint with the lowest loss on common validation clips is kept.
+\squeeze \textbf{Training.} Binary cross-entropy is used as loss with AdamW optimizer (learning rate $10^{-3}$, weight decay $10^{-4}$) to train neural network architectures. Perceptrons are trained with batch size 64 for at most 40 epochs with early stopping patience of 6 epochs. CNN is trained with batch size 32, at most 25 epochs and early stopping patience of 5 epochs. Model with the lowest loss on common validation set is selected.
